@@ -15,18 +15,19 @@
                         </Border>
                         <Button Grid.Column="2" CornerRadius="41" ImageSource="funnel.png"/>
                     </Grid>
-                </VerticalStackLayout>                
+                </VerticalStackLayout>
                 <!-- Items -->
                 <ScrollView Grid.Row="1" Grid.Column="1">
                     <VerticalStackLayout Spacing="10">
                         <!-- Item -->
                         <ContentView>
-                            <ContentView.GestureRecognizers>  <!-- Switch between views -->
+                            <ContentView.GestureRecognizers>
+                                <!-- Switch between views -->
                                 <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
                             </ContentView.GestureRecognizers>
-                            <Border StrokeShape="RoundRectangle 21" HeightRequest="75" StrokeThickness="0" BackgroundColor="LightGray" >
+                            <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
                                 <Grid ColumnDefinitions="Auto, *, Auto">
-                                    <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="75" HeightRequest="75" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                                    <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
                                         <!-- <Image Source="p210_210p.png" Aspect="AspectFit"/> -->
                                     </Border>
                                     <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
@@ -40,9 +41,9 @@
                             </Border>
                         </ContentView>
                         <!-- Item -->
-                        <Border StrokeShape="RoundRectangle 21" HeightRequest="75" StrokeThickness="0" BackgroundColor="LightGray">
+                        <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray">
                             <Grid ColumnDefinitions="Auto, *, Auto">
-                                <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="75" HeightRequest="75" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                                <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
                                     <!-- <Image Source="p210_210p.png" Aspect="AspectFit"/> -->
                                 </Border>
                                 <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
@@ -55,9 +56,9 @@
                             </Grid>
                         </Border>
                         <!-- Item -->
-                        <Border StrokeShape="RoundRectangle 21" HeightRequest="75" StrokeThickness="0" BackgroundColor="LightGray">
+                        <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray">
                             <Grid ColumnDefinitions="Auto, *, Auto">
-                                <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="75" HeightRequest="75" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                                <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
                                     <!-- <Image Source="p210_210p.png" Aspect="AspectFit"/> -->
                                 </Border>
                                 <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
@@ -70,9 +71,9 @@
                             </Grid>
                         </Border>
                         <!-- Item -->
-                        <Border StrokeShape="RoundRectangle 21" HeightRequest="75" StrokeThickness="0" BackgroundColor="LightGray">
+                        <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray">
                             <Grid ColumnDefinitions="Auto, *, Auto">
-                                <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="75" HeightRequest="75" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                                <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
                                     <!-- <Image Source="p210_210p.png" Aspect="AspectFit"/> -->
                                 </Border>
                                 <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
@@ -97,11 +98,3 @@
     </Grid>
 
 </ContentPage>
-
-
-    <!--
-                    <Label
-                Text="Hello, World!"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
-    -->

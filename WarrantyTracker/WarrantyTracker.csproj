@@ -69,6 +69,8 @@
 
 	<ItemGroup>
 	  <MauiAsset Remove="Resources\Icons\calendar_day.svg" />
+	  <MauiAsset Remove="Resources\Icons\camera.svg" />
+	  <MauiAsset Remove="Resources\Icons\image.svg" />
 	  <MauiAsset Remove="Resources\Icons\map_pin.svg" />
 	</ItemGroup>
 
@@ -85,7 +87,9 @@
 
 	<ItemGroup>
       <MauiImage Include="Resources\Icons\calendar_day.svg" />
+      <MauiImage Include="Resources\Icons\camera.svg" />
       <MauiImage Include="Resources\Icons\funnel.svg" />
+      <MauiImage Include="Resources\Icons\image.svg" />
       <MauiImage Include="Resources\Icons\left_arrow.svg" />
       <MauiImage Include="Resources\Icons\map_pin.svg" />
 	  <MauiImage Include="Resources\Icons\more_arrow.svg" />
