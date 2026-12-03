@@ -1,22 +1,28 @@
+using WarrantyTracker.Models;
 using WarrantyTracker.Pages;
+using WarrantyTracker.ViewModels;
 
 namespace WarrantyTracker
 {
     public partial class MainPage : ContentPage
     {
-        public MainPage()
+        MainPageViewModel viewModel;
+        public MainPage(MainPageViewModel viewModel)
         {
             InitializeComponent();
+            this.viewModel = viewModel;
+            BindingContext = viewModel;
         }
 
         private void TapGestureRecognizer_Tapped(object sender, TappedEventArgs e)
         {
-            Shell.Current.GoToAsync(nameof(DetailsPage)); // Switch between views
-        }
-
-        private void Button_Clicked(object sender, EventArgs e)
-        {
-            Shell.Current.GoToAsync(nameof(EditorPage));
+            // Get the selected product
+            var product = (Product)((TapGestureRecognizer)sender).BindingContext;
+            // Navigate to the details page
+            Shell.Current.GoToAsync(nameof(DetailsPage), new Dictionary<string, object>
+            {
+                { "Product", product }
+            }); // Switch between views
         }
     }
 }

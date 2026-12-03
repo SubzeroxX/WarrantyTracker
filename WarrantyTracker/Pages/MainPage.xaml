@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WarrantyTracker.MainPage">
+             x:Class="WarrantyTracker.MainPage"
+             xmlns:local="clr-namespace:WarrantyTracker"
+             xmlns:models="clr-namespace:WarrantyTracker.Models"
+             xmlns:viewmodels="clr-namespace:WarrantyTracker.ViewModels"
+             x:DataType="viewmodels:MainPageViewModel">
 
     <Grid>
         <Grid ColumnDefinitions="23*,314*,23*" RowDefinitions="69*,1782*,125*,69*">
@@ -17,6 +21,35 @@
                     </Grid>
                 </VerticalStackLayout>
                 <!-- Items -->
+
+                <CollectionView Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" SelectionMode="Single">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.GestureRecognizers>
+                        <TapGestureRecognizer NumberOfTapsRequired="1" Command="{Binding ProductDetailsCommand}" CommandParameter="{Binding .}"/>
+                    </CollectionView.GestureRecognizers>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Product">
+                            <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
+                                    <Grid ColumnDefinitions="Auto, *, Auto">
+                                        <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                                            <Image Source="p210_210p.png" Aspect="AspectFit"/>
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
+                                            <Label Text="{Binding ShopName}" FontSize="Small" TextColor="Black"></Label>
+                                            <Label Text="{Binding Note}" FontSize="Caption" TextColor="Black"></Label>
+                                            <Label Text="Garancia még {WarrantyConverter} évig érvényes." FontSize="Small" TextColor="#008B05"></Label>
+                                        </VerticalStackLayout>
+                                        <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" SemanticProperties.Description="Details" />
+                                    </Grid>
+                                </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                
+                <!-- ~~~~~~~~ -->
                 <ScrollView Grid.Row="1" Grid.Column="1">
                     <VerticalStackLayout Spacing="10">
                         <!-- Item -->
