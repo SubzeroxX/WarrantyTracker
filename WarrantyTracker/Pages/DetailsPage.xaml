@@ -59,9 +59,9 @@
         </VerticalStackLayout>
         <!-- Navigation -->
         <Grid Grid.Column="1" Grid.Row="2" ColumnDefinitions="4*,12*,2*">
-            <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" Clicked="Button_Clicked"/> <!-- Switch between views -->
-            <Button CornerRadius="41" Grid.Column="1" Text="Legközelebbi üzlet keresése" HorizontalOptions="Fill" Margin="10,0,10,0"/>
-            <Button CornerRadius="50" Grid.Column="2" ImageSource="pencil.png"  HorizontalOptions="Fill" WidthRequest="40" HeightRequest="40"/>
+            <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" Clicked="Button_Clicked" HeightRequest="0" VerticalOptions="End"/> <!-- Switch between views -->
+            <Button CornerRadius="41" Grid.Column="1" Text="Legközelebbi üzlet keresése" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0" VerticalOptions="End"/>
+            <Button CornerRadius="50" Grid.Column="2" ImageSource="pencil.png"  HorizontalOptions="Fill" WidthRequest="40" HeightRequest="40" VerticalOptions="End"/>
         </Grid>
     </Grid>
 </ContentPage>

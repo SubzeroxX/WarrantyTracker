@@ -90,9 +90,9 @@
             </Grid>
             <!-- Navigation -->
             <Grid Grid.Column="1" Grid.Row="2" ColumnDefinitions="*,*,*">
-                <Button CornerRadius="41" Grid.Column="0" Text="Piszkozatok" HorizontalOptions="Fill"/>
-                <Button CornerRadius="41" Grid.Column="1" Text="Új" HorizontalOptions="Fill" Margin="10,0,10,0" Clicked="Button_Clicked"/>
-                <Button CornerRadius="41" Grid.Column="2" Text="Töröltek"  HorizontalOptions="Fill"/>
+                <Button CornerRadius="41" Grid.Column="0" Text="Piszkozatok" HorizontalOptions="Fill" HeightRequest="0" VerticalOptions="End"/>
+                <Button CornerRadius="41" Grid.Column="1" Text="Új" HorizontalOptions="Fill" Margin="10,0,10,0" Clicked="Button_Clicked" HeightRequest="0" VerticalOptions="End"/>
+                <Button CornerRadius="41" Grid.Column="2" Text="Töröltek"  HorizontalOptions="Fill" HeightRequest="0" VerticalOptions="End"/>
             </Grid>
         </Grid>
     </Grid>

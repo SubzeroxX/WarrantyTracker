@@ -144,8 +144,8 @@
                 </ScrollView>
             </Grid>
             <Grid Grid.Column="1" Grid.Row="2" ColumnDefinitions="*,*">
-                <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" Margin="10,0,10,0"/>
-                <Button CornerRadius="41" Grid.Column="1" Text="Mentés" HorizontalOptions="Fill" Margin="10,0,10,0"/>
+                <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0"/>
+                <Button CornerRadius="41" Grid.Column="1" Text="Mentés" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0"/>
             </Grid>
         </Grid>
     </Grid>
