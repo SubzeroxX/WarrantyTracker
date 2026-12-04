@@ -1,5 +1,8 @@
 using Microsoft.Extensions.Logging;
 using WarrantyTracker.Handlers;
+using WarrantyTracker.Models;
+using WarrantyTracker.Services;
+using WarrantyTracker.ViewModels;
 
 namespace WarrantyTracker
 {
@@ -22,6 +25,9 @@ namespace WarrantyTracker
                     UnderlineHandlers.NoDatePickerUnderlineHandler();
                     UnderlineHandlers.NoEditorUnderlineHandler();
                 });
+            builder.Services.AddDatabaseExecutor();
+            builder.Services.AddWarrantyServices();
+            builder.Services.AddWarrantyPages();
 
 #if DEBUG
             builder.Logging.AddDebug();
