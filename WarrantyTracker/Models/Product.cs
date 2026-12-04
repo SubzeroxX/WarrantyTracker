@@ -30,5 +30,5 @@ public partial class Product : ObservableObject
     [ObservableProperty]
     public partial int WarrantyAmount { get; set; }
     [ObservableProperty]
-    public partial int WarrantyTypeId { get; set; }    
+    public partial int WarrantyTypeId { get; set; }
 }
