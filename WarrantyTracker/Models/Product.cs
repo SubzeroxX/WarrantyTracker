@@ -31,4 +31,32 @@ public partial class Product : ObservableObject
     public partial int WarrantyAmount { get; set; }
     [ObservableProperty]
     public partial int WarrantyTypeId { get; set; }
+
+    [Ignore]
+    [ObservableProperty]
+    public partial string BrandName { get; set; }
+
+    [Ignore]
+    [ObservableProperty]
+    public partial string CategoryName { get; set; }
+
+    [Ignore]
+    [ObservableProperty]
+    public partial string FirstImage { get; set; }
+
+    [Ignore]
+    [ObservableProperty]
+    public partial List<Image> Images { get; set; }
+    partial void OnImagesChanged(List<Image> value)
+    {
+        FirstImage = value?.Count > 0 ? value[0].FilePath : "";
+    }
+
+    [Ignore]
+    [ObservableProperty]
+    public partial List<Document> Documents { get; set; }
+
+    [Ignore]
+    [ObservableProperty]
+    public partial string WarrantyTypeName { get; set; }
 }
