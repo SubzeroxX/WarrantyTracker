@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text;
 
 namespace WarrantyTracker.Services
 {
-    internal abstract class BaseJoinService<TJoinEntity> : IJoinService<TJoinEntity> where TJoinEntity : class, new()
+    public abstract class BaseJoinService<TJoinEntity> : IJoinService<TJoinEntity> where TJoinEntity : class, new()
     {
         protected readonly IDatabaseExecutor _databaseExecutor;
         public BaseJoinService(IDatabaseExecutor databaseExecutor)
@@ -12,18 +13,18 @@ namespace WarrantyTracker.Services
             _databaseExecutor = databaseExecutor;
         }
 
-        public Task<List<TJoinEntity>> GetAllAsync()
+        public async Task<List<TJoinEntity>> GetAllAsync()
         {
-            return _databaseExecutor.ExecuteAsync(async () =>
+            return await _databaseExecutor.ExecuteAsync(async () =>
             {
                 var db = await _databaseExecutor.GetConnectionAsync<TJoinEntity>();
                 return await db.Table<TJoinEntity>().ToListAsync();
             });
         }
 
-        public Task<TJoinEntity> LinkAsync(TJoinEntity entity)
+        public async Task<TJoinEntity> LinkAsync(TJoinEntity entity)
         {
-            return _databaseExecutor.ExecuteAsync(async () =>
+            return await _databaseExecutor.ExecuteAsync(async () =>
             {
                 var db = await _databaseExecutor.GetConnectionAsync<TJoinEntity>();
                 await db.InsertAsync(entity);
@@ -31,13 +32,31 @@ namespace WarrantyTracker.Services
             });
         }
 
-        public Task<bool> UnlinkAsync(TJoinEntity entity)
+        public async Task<bool> UnlinkAsync(TJoinEntity entity)
         {
-            return _databaseExecutor.ExecuteAsync(async () =>
+            return await _databaseExecutor.ExecuteAsync(async () =>
             {
                 var db = await _databaseExecutor.GetConnectionAsync<TJoinEntity>();
                 var result = await db.DeleteAsync(entity);
                 return result > 0;
+            });
+        }
+
+        public async Task<List<TJoinEntity>> GetAllByConditionAsync(Expression<Func<TJoinEntity, bool>> predicate)
+        {
+            return await _databaseExecutor.ExecuteAsync(async () =>
+            {
+                var db = await _databaseExecutor.GetConnectionAsync<TJoinEntity>();
+                return await db.Table<TJoinEntity>().Where(predicate).ToListAsync();
+            });
+        }
+
+        public async Task<TJoinEntity?> GetFirstByConditionAsync(Expression<Func<TJoinEntity, bool>> predicate)
+        {
+            return await _databaseExecutor.ExecuteAsync(async () =>
+            {
+                var db = await _databaseExecutor.GetConnectionAsync<TJoinEntity>();
+                return await db.Table<TJoinEntity>().Where(predicate).FirstOrDefaultAsync();
             });
         }
     }

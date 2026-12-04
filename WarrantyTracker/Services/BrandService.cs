@@ -5,7 +5,7 @@ using WarrantyTracker.Models;
 
 namespace WarrantyTracker.Services
 {
-    internal sealed class BrandService : BaseService<Brand>
+    public sealed class BrandService : BaseService<Brand>
     {
         public BrandService(IDatabaseExecutor databaseExecutor) : base(databaseExecutor)
         {

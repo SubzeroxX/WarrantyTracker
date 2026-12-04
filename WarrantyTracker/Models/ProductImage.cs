@@ -6,8 +6,11 @@ using System.Text;
 namespace WarrantyTracker.Models
 {
     [Table("ProductImages")]
-    internal class ProductImage
+    public class ProductImage
     {
+        [property: PrimaryKey]
+        [property: AutoIncrement]
+        public int Id { get; set; }
         [Indexed]
         public int ProductId { get; set; }
         [Indexed]

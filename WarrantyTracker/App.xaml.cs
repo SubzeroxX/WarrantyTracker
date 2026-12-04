@@ -1,5 +1,3 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
 namespace WarrantyTracker
 {
     public partial class App : Application

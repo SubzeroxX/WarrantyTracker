@@ -5,7 +5,7 @@ using System.Text;
 
 namespace WarrantyTracker.Services
 {
-    internal interface IDatabaseExecutor
+    public interface IDatabaseExecutor
     {
         Task<TResult> ExecuteAsync<TResult>(Func<Task<TResult>> action);
         Task ExecuteAsync(Func<Task> action);

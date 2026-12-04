@@ -4,7 +4,7 @@ using System.Text;
 
 namespace WarrantyTracker.Services
 {
-    internal interface IService<T> where T : class
+    public interface IService<T> where T : class
     {
         Task<T?> GetByIdAsync(int id);
         Task<List<T>> GetAllAsync();

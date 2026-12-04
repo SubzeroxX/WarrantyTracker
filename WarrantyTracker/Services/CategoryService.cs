@@ -5,7 +5,7 @@ using WarrantyTracker.Models;
 
 namespace WarrantyTracker.Services
 {
-    internal sealed class CategoryService : BaseService<Category>
+    public sealed class CategoryService : BaseService<Category>
     {
         public CategoryService(IDatabaseExecutor databaseExecutor) : base(databaseExecutor)
         {

@@ -5,7 +5,7 @@ using WarrantyTracker.Models;
 
 namespace WarrantyTracker.Services
 {
-    internal sealed class DocumentService : BaseService<Document>
+    public sealed class DocumentService : BaseService<Document>
     {
         public DocumentService(IDatabaseExecutor databaseExecutor) : base(databaseExecutor)
         {

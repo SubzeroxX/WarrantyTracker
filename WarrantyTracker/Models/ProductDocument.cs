@@ -6,10 +6,13 @@ using System.Text;
 namespace WarrantyTracker.Models
 {
     [Table("ProductDocuments")]
-    internal class ProductDocument
+    public class ProductDocument
     {
+        [property: PrimaryKey]
+        [property: AutoIncrement]
+        public int Id { get; set; }
         [Indexed]
-        public int ProductId { get; set; }
+        public int ProductId { get; set;}
         [Indexed]
         public int DocumentId { get; set; }
     }

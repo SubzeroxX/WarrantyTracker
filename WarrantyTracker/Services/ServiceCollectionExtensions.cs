@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using WarrantyTracker.Data;
 using WarrantyTracker.Models;
 using WarrantyTracker.ViewModels;
 
@@ -19,10 +20,12 @@ namespace WarrantyTracker.Services
             services.AddSingleton<IService<Brand>, BrandService>();
             services.AddSingleton<IService<Category>, CategoryService>();
             services.AddSingleton<IService<Document>, DocumentService>();
-            services.AddSingleton<IService<Product>, ProductService>();
+            services.AddSingleton<WarrantyTypeService>();
+            services.AddSingleton<ProductService>();
+            services.AddSingleton<ImageService>();
             services.AddSingleton<IJoinService<ProductDocument>, ProductDocumentService>();
-            services.AddSingleton<IJoinService<ProductImage>, ProductImageService>();
-            services.AddSingleton<IService<WarrantyType>, WarrantyTypeService>();
+            services.AddSingleton<ProductImageService>();
+            // services.AddSingleton<DatabaseSeeder>(); SEEDER
             return services;
         }
 
