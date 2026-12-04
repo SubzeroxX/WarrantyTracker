@@ -20,6 +20,8 @@ namespace WarrantyTracker.Services
             services.AddSingleton<IService<Category>, CategoryService>();
             services.AddSingleton<IService<Document>, DocumentService>();
             services.AddSingleton<IService<Product>, ProductService>();
+            services.AddSingleton<IJoinService<ProductDocument>, ProductDocumentService>();
+            services.AddSingleton<IJoinService<ProductImage>, ProductImageService>();
             services.AddSingleton<IService<WarrantyType>, WarrantyTypeService>();
             return services;
         }
