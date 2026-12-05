@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using WarrantyTracker.Data;
 using WarrantyTracker.Models;
+using WarrantyTracker.Pages;
 using WarrantyTracker.ViewModels;
 
 namespace WarrantyTracker.Services
@@ -33,6 +34,8 @@ namespace WarrantyTracker.Services
         {
             services.AddSingleton<MainPageViewModel>();
             services.AddSingleton<MainPage>();
+            services.AddTransient<DetailsPageViewModel>();
+            services.AddTransient<DetailsPage>();
             return services;
         }
     }

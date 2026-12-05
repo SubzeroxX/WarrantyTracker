@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WarrantyTracker.Pages.DetailsPage">
+             x:Class="WarrantyTracker.Pages.DetailsPage"
+             xmlns:viewmodels="clr-namespace:WarrantyTracker.ViewModels"
+             xmlns:models="clr-namespace:WarrantyTracker.Models"
+             x:DataType="viewmodels:DetailsPageViewModel"
+             Loaded="OnContentPageLoaded">
     <Shell.BackButtonBehavior>
         <BackButtonBehavior IsVisible="False"/>
     </Shell.BackButtonBehavior>
@@ -14,22 +18,32 @@
                     <Grid>
                         <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" HeightRequest="400" HorizontalOptions="Fill" BackgroundColor="Gray">
                             <!--<Image Source="p512_512p.png" Aspect="AspectFit"/>-->
+                            <CarouselView ItemsSource="{Binding DisplayProduct.Images}" Position="{Binding CurrentImageIndex, Mode=TwoWay}" CurrentItem="{Binding CurrentImage}" IsScrollAnimated="True" HeightRequest="400" HorizontalOptions="Fill">
+                                <CarouselView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Image">
+                                        <Grid>
+                                            <Image Source="{Binding FilePath}" Aspect="AspectFit"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CarouselView.ItemTemplate>
+                            </CarouselView>
                         </Border>
                     </Grid>
                     <Border StrokeShape="RoundRectangle 21" StrokeThickness="0">
                         <Grid RowDefinitions="Auto, *, Auto" ColumnDefinitions="Auto, *, Auto">
                             <Border Grid.Column="1" Grid.Row="0" Margin="0,10,0,10" StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="DarkGray" HorizontalOptions="Center">
-                                <Label Text="1/10" HorizontalOptions="Center" TextColor="Black" Margin="10,5,10,5"></Label>
+                                <Label HorizontalOptions="Center" TextColor="Black" Margin="10,5,10,5">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0}/{1}">
+                                            <Binding Path="CurrentImageIndex" />
+                                            <Binding Path="DisplayProduct.ImageCount" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
                             </Border>
-                            <!--<Border Grid.Column="0" Grid.Row="1" Margin="10,10,0,10" StrokeThickness="0" StrokeShape="RoundRectangle 90" BackgroundColor="DarkGray" HorizontalOptions="Start" VerticalOptions="Center">
-                                <Image Source="left_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="5,5,5,5" />
-                            </Border>-->
-                            <Button Grid.Column="0" Grid.Row="1" CornerRadius="41" ImageSource="left_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="10,10,0,10" Background="DarkGrey"/>
-                            <!--<Border Grid.Column="2" Grid.Row="1" Margin="0,10,10,10" StrokeThickness="0" StrokeShape="RoundRectangle 90" BackgroundColor="DarkGray" HorizontalOptions="Start" VerticalOptions="Center">
-                                <Image Source="right_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="5,5,5,5" />
-                            </Border>-->
-                            <Button Grid.Column="2" Grid.Row="1" CornerRadius="41" ImageSource="right_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,10,10,10" Background="DarkGrey"/>
-                            <Label Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="2" Margin="15,10" Text="Parkside Akkus fúró" TextColor="Black" FontSize="Title"></Label>
+                            <Button Grid.Column="0" Grid.Row="1" CornerRadius="41" ImageSource="left_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="10,10,0,10" Background="DarkGrey" Command="{Binding PrevImageCommand}"/>
+                            <Button Grid.Column="2" Grid.Row="1" CornerRadius="41" ImageSource="right_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,10,10,10" Background="DarkGrey" Command="{Binding NextImageCommand}"/>
+                            <Label Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="2" Margin="15,10" Text="{Binding DisplayProduct.Name}" TextColor="Black" FontSize="Title"></Label>
                         </Grid>
                     </Border>
                 </Grid>
@@ -39,18 +53,32 @@
             <!-- Note -->
             <Grid Grid.Row="1" ColumnDefinitions="5*,2*" RowDefinitions="Auto, Auto" Margin="10,0,10,0">
                 <VerticalStackLayout Grid.Column="0" Grid.Row="0">
-                    <Label Text="Vásárlás dátuma: 2026.02.02" FontSize="Body"></Label>
-                    <Label Text="Garancia idő: 3év" FontSize="Body"></Label>
+                    <Label Text="{Binding DisplayProduct.DateOfPurchase, StringFormat='Vásárlás dátuma: {0:yyyy. MM. dd.}'}" FontSize="Body"/>
+                    <Label FontSize="Body">
+                        <Label.Text>
+                            <MultiBinding StringFormat="Garancia idő: {0} {1}">
+                                <Binding Path="DisplayProduct.WarrantyAmount"/>
+                                <Binding Path="DisplayProduct.WarrantyTypeName"/>
+                            </MultiBinding>
+                        </Label.Text>
+                    </Label>
                 </VerticalStackLayout>
                 <Button Grid.Column="1" Grid.Row="0" CornerRadius="41" Text="Számlák"  Background="Grey"/>
             </Grid>
-            <Label Grid.Row="2" Text="Megjegyés: Magdinak ajándék" Margin="10,5" FontSize="Small"></Label>
+            <Label Grid.Row="2" Text="{Binding DisplayProduct.Note, StringFormat='Megjegyzés: {0}'}" Margin="10,5" FontSize="Small"></Label>
 
             <!-- Location -->
             <!-- Maps -->
             <Grid Grid.Row="3">
                 <VerticalStackLayout VerticalOptions="Fill">
-                    <Label Text="Lidl, 13. ker Váci út" FontSize="Body" HorizontalOptions="Center" Margin="0,10"></Label>
+                    <Label FontSize="Body" HorizontalOptions="Center" Margin="0,10">
+                        <Label.Text>
+                            <MultiBinding StringFormat="{}{0}, {1}"> <!-- Has to have {} if no then crash as no character in front of the text -->
+                                <Binding Path="DisplayProduct.ShopName"></Binding>
+                                <Binding Path="DisplayProduct.ShopAddress"></Binding>
+                            </MultiBinding>
+                        </Label.Text>
+                    </Label>
                     <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" BackgroundColor="DarkGray" HeightRequest="140">
                         <Button CornerRadius="41" Text="  Megjelenítés  " HorizontalOptions="Center" VerticalOptions="Center" BackgroundColor="Grey"></Button>
                     </Border>
@@ -59,9 +87,9 @@
         </VerticalStackLayout>
         <!-- Navigation -->
         <Grid Grid.Column="1" Grid.Row="2" ColumnDefinitions="4*,12*,2*">
-            <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" Clicked="Button_Clicked" HeightRequest="0" VerticalOptions="End"/> <!-- Switch between views -->
+            <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" HeightRequest="0" VerticalOptions="End" Command="{Binding BackCommand}"/> <!-- Switch between views --> 
             <Button CornerRadius="41" Grid.Column="1" Text="Legközelebbi üzlet keresése" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0" VerticalOptions="End"/>
-            <Button CornerRadius="50" Grid.Column="2" ImageSource="pencil.png"  HorizontalOptions="Fill" WidthRequest="40" HeightRequest="40" VerticalOptions="End"/>
+            <Button CornerRadius="50" Grid.Column="2" ImageSource="pencil.png"  HorizontalOptions="Fill" WidthRequest="40" HeightRequest="40" VerticalOptions="End" Command="{Binding EditCommand}" CommandParameter="{Binding DisplayProduct}"/>
         </Grid>
     </Grid>
 </ContentPage>

@@ -1,15 +1,19 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+using WarrantyTracker.Models;
+using WarrantyTracker.ViewModels;
 
 namespace WarrantyTracker.Pages;
 public partial class DetailsPage : ContentPage
 {
-	public DetailsPage()
+    DetailsPageViewModel viewModel;
+    public DetailsPage(DetailsPageViewModel viewModel)
 	{
 		InitializeComponent();
-	}
+		this.viewModel = viewModel;
+        BindingContext = this.viewModel;
+    }
 
-    private void Button_Clicked(object sender, EventArgs e)
+    private async void OnContentPageLoaded(object sender, EventArgs e)
     {
-        Shell.Current.GoToAsync("..", true); // Switch between views
+        await viewModel.LoadAsync();
     }
 }
