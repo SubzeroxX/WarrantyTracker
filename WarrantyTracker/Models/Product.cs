@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using SQLite;
 namespace WarrantyTracker.Models;
 
-public partial class Product : ObservableObject
+public partial class Product : ModelBase<Product>
 {
     [ObservableProperty]
     [property: PrimaryKey]
@@ -46,11 +46,15 @@ public partial class Product : ObservableObject
 
     [Ignore]
     [ObservableProperty]
-    public partial List<Image> Images { get; set; }
+    public partial List<Image> Images { get; set; } = new();
     partial void OnImagesChanged(List<Image> value)
     {
         FirstImage = value?.Count > 0 ? value[0].FilePath : "";
+        ImageCount = value?.Count ?? 0;
     }
+    [Ignore]
+    [ObservableProperty]
+    public partial int ImageCount { get; set; } = 0;
 
     [Ignore]
     [ObservableProperty]
