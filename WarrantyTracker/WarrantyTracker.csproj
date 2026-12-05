@@ -82,10 +82,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Services\" />
-	</ItemGroup>
-
-	<ItemGroup>
       <MauiImage Include="Resources\Icons\calendar_day.svg" />
       <MauiImage Include="Resources\Icons\camera.svg" />
       <MauiImage Include="Resources\Icons\funnel.svg" />

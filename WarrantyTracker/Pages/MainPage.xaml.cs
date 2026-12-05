@@ -1,6 +1,7 @@
 using WarrantyTracker.Models;
 using WarrantyTracker.Pages;
 using WarrantyTracker.ViewModels;
+using WarrantyTracker.Converters;
 
 namespace WarrantyTracker
 {
@@ -11,18 +12,12 @@ namespace WarrantyTracker
         {
             InitializeComponent();
             this.viewModel = viewModel;
-            BindingContext = viewModel;
+            BindingContext = this.viewModel;
         }
 
-        private void TapGestureRecognizer_Tapped(object sender, TappedEventArgs e)
+        private async void OnContentPageLoaded(object sender, EventArgs e)
         {
-            // Get the selected product
-            var product = (Product)((TapGestureRecognizer)sender).BindingContext;
-            // Navigate to the details page
-            Shell.Current.GoToAsync(nameof(DetailsPage), new Dictionary<string, object>
-            {
-                { "Product", product }
-            }); // Switch between views
+            await viewModel.LoadAsync();
         }
     }
 }

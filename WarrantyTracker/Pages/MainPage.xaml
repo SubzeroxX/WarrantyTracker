@@ -2,11 +2,17 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WarrantyTracker.MainPage"
-             xmlns:local="clr-namespace:WarrantyTracker"
              xmlns:models="clr-namespace:WarrantyTracker.Models"
              xmlns:viewmodels="clr-namespace:WarrantyTracker.ViewModels"
-             x:DataType="viewmodels:MainPageViewModel">
+             x:DataType="viewmodels:MainPageViewModel"
+             xmlns:converters="clr-namespace:WarrantyTracker.Converters"
+             Loaded="OnContentPageLoaded">
 
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:WarrantyDateConverter x:Key="WarrantyDateConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
     <Grid>
         <Grid ColumnDefinitions="23*,314*,23*" RowDefinitions="69*,1782*,125*,69*">
             <Grid Grid.Column="1" Grid.Row="1" RowDefinitions="Auto, *">
@@ -22,109 +28,43 @@
                 </VerticalStackLayout>
                 <!-- Items -->
 
-                <CollectionView Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" SelectionMode="Single">
+                <CollectionView Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" SelectionMode="Single" SelectionChangedCommand="{Binding ProductDetailsCommand}" SelectionChangedCommandParameter="{Binding SelectedProduct}">
                     <CollectionView.ItemsLayout>
                         <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
                     </CollectionView.ItemsLayout>
-                    <CollectionView.GestureRecognizers>
-                        <TapGestureRecognizer NumberOfTapsRequired="1" Command="{Binding ProductDetailsCommand}" CommandParameter="{Binding .}"/>
-                    </CollectionView.GestureRecognizers>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="models:Product">
                             <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
-                                    <Grid ColumnDefinitions="Auto, *, Auto">
-                                        <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
-                                            <Image Source="p210_210p.png" Aspect="AspectFit"/>
-                                        </Border>
-                                        <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
-                                            <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
-                                            <Label Text="{Binding ShopName}" FontSize="Small" TextColor="Black"></Label>
-                                            <Label Text="{Binding Note}" FontSize="Caption" TextColor="Black"></Label>
-                                            <Label Text="Garancia még {WarrantyConverter} évig érvényes." FontSize="Small" TextColor="#008B05"></Label>
-                                        </VerticalStackLayout>
-                                        <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" SemanticProperties.Description="Details" />
-                                    </Grid>
-                                </Border>
+                                <Grid ColumnDefinitions="Auto, *, Auto">
+                                    <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                                        <Image Source="p210_210p.png" Aspect="AspectFit"/>
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
+                                        <Label Text="{Binding ShopName}" FontSize="Small" TextColor="Black"></Label>
+                                        <Label Text="{Binding Note}" FontSize="Caption" TextColor="Black"></Label>
+                                        <Label FontSize="Small" TextColor="#008B05">
+                                            <Label.Text>
+                                                <MultiBinding Converter="{StaticResource WarrantyDateConverter}">
+                                                    <Binding Path="WarrantyAmount" />
+                                                    <Binding Path="WarrantyTypeName" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                    <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" SemanticProperties.Description="Details" />
+                                </Grid>
+                            </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
-                
                 <!-- ~~~~~~~~ -->
-                <ScrollView Grid.Row="1" Grid.Column="1">
-                    <VerticalStackLayout Spacing="10">
-                        <!-- Item -->
-                        <ContentView>
-                            <ContentView.GestureRecognizers>
-                                <!-- Switch between views -->
-                                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
-                            </ContentView.GestureRecognizers>
-                            <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
-                                <Grid ColumnDefinitions="Auto, *, Auto">
-                                    <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
-                                        <!-- <Image Source="p210_210p.png" Aspect="AspectFit"/> -->
-                                    </Border>
-                                    <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
-                                        <Label Text="Parkside Akkusfúró" FontSize="Medium" TextColor="Black"></Label>
-                                        <Label Text="Lidl, 13. ker Váci út" FontSize="Small" TextColor="Black"></Label>
-                                        <Label Text="Magdinak ajándék" FontSize="Caption" TextColor="Black"></Label>
-                                        <Label Text="Garancia még 2 évig érvényes." FontSize="Small" TextColor="#008B05"></Label>
-                                    </VerticalStackLayout>
-                                    <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" />
-                                </Grid>
-                            </Border>
-                        </ContentView>
-                        <!-- Item -->
-                        <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray">
-                            <Grid ColumnDefinitions="Auto, *, Auto">
-                                <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
-                                    <!-- <Image Source="p210_210p.png" Aspect="AspectFit"/> -->
-                                </Border>
-                                <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
-                                    <Label Text="Parkside Akkusfúró" FontSize="Medium" TextColor="Black"></Label>
-                                    <Label Text="Lidl, 13. ker Váci út" FontSize="Small" TextColor="Black"></Label>
-                                    <Label Text="" FontSize="Caption" TextColor="Black"></Label>
-                                    <Label Text="Garancia még 2 évig érvényes." FontSize="Small" TextColor="#008B05"></Label>
-                                </VerticalStackLayout>
-                                <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" />
-                            </Grid>
-                        </Border>
-                        <!-- Item -->
-                        <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray">
-                            <Grid ColumnDefinitions="Auto, *, Auto">
-                                <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
-                                    <!-- <Image Source="p210_210p.png" Aspect="AspectFit"/> -->
-                                </Border>
-                                <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
-                                    <Label Text="Parkside Akkusfúró" FontSize="Medium" TextColor="Black"></Label>
-                                    <Label Text="Lidl, 13. ker Váci út" FontSize="Small" TextColor="Black"></Label>
-                                    <Label Text="" FontSize="Caption" TextColor="Black"></Label>
-                                    <Label Text="Garancia még 5 napig érvényes." FontSize="Small" TextColor="#F24800"></Label>
-                                </VerticalStackLayout>
-                                <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" />
-                            </Grid>
-                        </Border>
-                        <!-- Item -->
-                        <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray">
-                            <Grid ColumnDefinitions="Auto, *, Auto">
-                                <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
-                                    <!-- <Image Source="p210_210p.png" Aspect="AspectFit"/> -->
-                                </Border>
-                                <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
-                                    <Label Text="Parkside Akkusfúró" FontSize="Medium" TextColor="Black"></Label>
-                                    <Label Text="Lidl, 13. ker Váci út" FontSize="Small" TextColor="Black"></Label>
-                                    <Label Text="" FontSize="Caption" TextColor="Black"></Label>
-                                    <Label Text="Garancia lejárt." FontSize="Small" TextColor="#E00606"></Label>
-                                </VerticalStackLayout>
-                                <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" />
-                            </Grid>
-                        </Border>
-                    </VerticalStackLayout>
-                </ScrollView>
+                
             </Grid>
             <!-- Navigation -->
             <Grid Grid.Column="1" Grid.Row="2" ColumnDefinitions="*,*,*">
                 <Button CornerRadius="41" Grid.Column="0" Text="Piszkozatok" HorizontalOptions="Fill" HeightRequest="0" VerticalOptions="End"/>
-                <Button CornerRadius="41" Grid.Column="1" Text="Új" HorizontalOptions="Fill" Margin="10,0,10,0" Clicked="Button_Clicked" HeightRequest="0" VerticalOptions="End"/>
+                <Button CornerRadius="41" Grid.Column="1" Text="Új" HorizontalOptions="Fill" Margin="10,0,10,0" Command="{Binding NewProductCommand}" HeightRequest="0" VerticalOptions="End"/>
                 <Button CornerRadius="41" Grid.Column="2" Text="Töröltek"  HorizontalOptions="Fill" HeightRequest="0" VerticalOptions="End"/>
             </Grid>
         </Grid>
