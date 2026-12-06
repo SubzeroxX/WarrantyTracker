@@ -29,7 +29,7 @@
                         <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
                             <Label Grid.Column="0" Text="Termék neve:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                             <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                <Entry Placeholder="Akkuscsavarozó" Margin="10,0" Text="{Binding DraftProduct.Name}"/>
+                                <Entry Placeholder="Akkuscsavarozó" Margin="10,0" Text="{Binding DraftProduct.Name}" TextColor="Black"/>
                             </Border>
                         </Grid>
                         <!-- Product brand -->
@@ -52,7 +52,7 @@
                         <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
                             <Label Grid.Column="0" Text="Üzlet:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                             <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                <Entry Placeholder="Lidl, 1131 Váci út 101." Text="{Binding DraftProduct.ShopName}" Margin="10,0"/>
+                                <Entry Placeholder="Lidl, 1131 Váci út 101." Text="{Binding DraftProduct.ShopName}" Margin="10,0" TextColor="Black"/>
                             </Border>
                             <Button Grid.Column="1" CornerRadius="90" HorizontalOptions="End" ImageSource="map_pin.png" FontSize="Body" TextColor="Black" Background="LightGrey" BorderWidth="0" MaximumHeightRequest="40"/>
                         </Grid>
@@ -86,23 +86,23 @@
                         <!-- Photos -->
                         <Grid RowDefinitions="Auto,Auto">
                             <Label Grid.Row="0" Text="Képek:" FontSize="Body"/>
-                            <HorizontalStackLayout Grid.Row="1" Spacing="10" Margin="0,5,0,0">
-                                <CollectionView ItemsSource="{Binding DraftProduct.Images}"  HorizontalScrollBarVisibility="Never">
-                                    <CollectionView.ItemsLayout>
-                                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
-                                    </CollectionView.ItemsLayout>
-                                    <CollectionView.ItemTemplate x:DataType="models:Image">
-                                        <DataTemplate x:DataType="models:Image">
-                                            <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90">
-                                                <Button ImageSource="{Binding FilePath}" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.RemoveImageCommand}" CommandParameter="{Binding .}" Background="Transparent"/>
-                                            </Border>
-                                        </DataTemplate>
-                                    </CollectionView.ItemTemplate>
-                                </CollectionView>
-                                <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90" Margin="10,0,0,0">
-                                    <Button ImageSource="camera.png" Scale="1.5" Background="Transparent" Opacity="0.5" Command="{Binding AddImageCommand}"/>
-                                </Border>
-                            </HorizontalStackLayout>
+                            <CollectionView Grid.Row="1" ItemsSource="{Binding DraftProduct.Images}" HorizontalScrollBarVisibility="Never" Margin="0,5,0,0">
+                                <CollectionView.ItemsLayout>
+                                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                                </CollectionView.ItemsLayout>
+                                <CollectionView.ItemTemplate x:DataType="models:Image">
+                                    <DataTemplate x:DataType="models:Image">
+                                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90">
+                                            <Button ImageSource="{Binding FilePath}" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.RemoveImageCommand}" CommandParameter="{Binding .}" Background="Transparent"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                                <CollectionView.Footer>
+                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90" Margin="0,0,0,0">
+                                        <Button ImageSource="camera.png" Scale="1.5" Background="Transparent" Opacity="0.5" Command="{Binding AddImageCommand}"/>
+                                    </Border>
+                                </CollectionView.Footer>
+                            </CollectionView>
                         </Grid>
                         <!-- Bills -->
                         <Grid RowDefinitions="Auto,Auto">
@@ -114,7 +114,7 @@
                                             <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2,0,2">
                                                 <Label Grid.Column="0" Text="Név:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                                                 <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                                    <Entry Margin="10,0" Text="{Binding Name}" Placeholder="Számla neve"/>
+                                                    <Entry Margin="10,0" Text="{Binding Name}" Placeholder="Számla neve" TextColor="Black"/>
                                                 </Border>
                                                 <Button Grid.Column="2" CornerRadius="41" Text="Tallózás" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.AddDocumentCommand}" CommandParameter="{Binding .}" IsVisible="{Binding Location, Converter={StaticResource StringNotEmptyConverter}, ConverterParameter=Invert}" Margin="10,0,0,0"/>
                                                 <Button Grid.Column="2" CornerRadius="41" Text="Eltávolítás" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.RemoveDocumentCommand}" CommandParameter="{Binding .}" IsVisible="{Binding Location, Converter={StaticResource StringNotEmptyConverter}}" Margin="10,0,0,0"/>

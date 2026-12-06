@@ -63,7 +63,7 @@
                         </Label.Text>
                     </Label>
                 </VerticalStackLayout>
-                <Button Grid.Column="1" Grid.Row="0" CornerRadius="41" Text="Számlák"  Background="Grey"/>
+                <Button Grid.Column="1" Grid.Row="0" CornerRadius="41" Text="Számlák"  Background="Grey" Command="{Binding InvoiceCommand}"/>
             </Grid>
             <Label Grid.Row="2" Text="{Binding DisplayProduct.Note, StringFormat='Megjegyzés: {0}'}" Margin="10,5" FontSize="Small"></Label>
 

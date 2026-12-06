@@ -43,10 +43,10 @@
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
-        <!--
+
         <AndroidFastDeployment Condition="'$(Configuration)' == 'Debug' and '$(TargetFramework)' == 'net10.0-android'">false</AndroidFastDeployment>
 		<AndroidStoreUncompressedFileExtensions Condition="'$(TargetFramework)' == 'net10.0-android'">.so;$(AndroidStoreUncompressedFileExtensions)</AndroidStoreUncompressedFileExtensions>
-        -->
+		
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
@@ -74,6 +74,7 @@
 	<ItemGroup>
 	  <MauiAsset Remove="Resources\Icons\calendar_day.svg" />
 	  <MauiAsset Remove="Resources\Icons\camera.svg" />
+	  <MauiAsset Remove="Resources\Icons\file.svg" />
 	  <MauiAsset Remove="Resources\Icons\image.svg" />
 	  <MauiAsset Remove="Resources\Icons\map_pin.svg" />
 	  <MauiAsset Remove="Resources\Icons\plus.svg" />
@@ -89,6 +90,7 @@
 	<ItemGroup>
       <MauiImage Include="Resources\Icons\calendar_day.svg" />
       <MauiImage Include="Resources\Icons\camera.svg" />
+      <MauiImage Include="Resources\Icons\file.svg" />
       <MauiImage Include="Resources\Icons\funnel.svg" />
       <MauiImage Include="Resources\Icons\image.svg" />
       <MauiImage Include="Resources\Icons\left_arrow.svg" />
@@ -100,6 +102,15 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="Pages\InvoicePage.xaml.cs">
+	    <DependentUpon>InvoicePage.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Pages\InvoicePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Pages\EditorPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

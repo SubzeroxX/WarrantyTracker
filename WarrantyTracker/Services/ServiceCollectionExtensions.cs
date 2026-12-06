@@ -20,7 +20,8 @@ namespace WarrantyTracker.Services
         {
             services.AddSingleton<IService<Brand>, BrandService>();
             services.AddSingleton<IService<Category>, CategoryService>();
-            services.AddSingleton<IService<Document>, DocumentService>();
+            services.AddSingleton<DocumentService>();
+            services.AddSingleton<IService<Document>>(provider => provider.GetRequiredService<DocumentService>());
             services.AddSingleton<WarrantyTypeService>();
             services.AddSingleton<IService<WarrantyType>>(provider => provider.GetRequiredService<WarrantyTypeService>());
             services.AddSingleton<ProductService>();
@@ -42,6 +43,8 @@ namespace WarrantyTracker.Services
             services.AddTransient<DetailsPage>();
             services.AddTransient<EditorPageViewModel>();
             services.AddTransient<EditorPage>();
+            services.AddTransient<InvoicePageViewModel>();
+            services.AddTransient<InvoicePage>();
             return services;
         }
     }

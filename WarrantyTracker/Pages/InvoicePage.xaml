@@ -1,0 +1,49 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WarrantyTracker.Pages.InvoicePage"
+             xmlns:viewmodels="clr-namespace:WarrantyTracker.ViewModels"
+             xmlns:models="clr-namespace:WarrantyTracker.Models"
+             x:DataType="viewmodels:InvoicePageViewModel"
+             xmlns:converters="clr-namespace:WarrantyTracker.Converters">
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False"/>
+    </Shell.BackButtonBehavior>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:FileNameIconConverter x:Key="FileNameIconConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid>
+        <Grid ColumnDefinitions="23*,314*,23*" RowDefinitions="69*,1782*,125*,69*">
+            <Grid Grid.Column="1" Grid.Row="1" RowDefinitions="Auto, *">
+                <Label Text="Számlák" HorizontalOptions="Center" FontSize="Large" Margin="0,0,0,15"/>
+                <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+                    <CollectionView ItemsSource="{Binding InvoiceCollection}" SelectionMode="Single" SelectedItem="{Binding SelectedInvoice}" SelectionChangedCommand="{Binding OpenInvoiceCommand}" SelectionChangedCommandParameter="{Binding SelectedInvoice}">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Vertical" ItemSpacing="12"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Document">
+                                <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
+                                    <Grid ColumnDefinitions="Auto, *, Auto">
+                                        <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                                            <Image Source="{Binding Location, Converter={StaticResource FileNameIconConverter}}" Aspect="AspectFit"/>
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
+                                            <!--<Label Text="Hozzáadva: 2026.02.24" FontSize="Medium" TextColor="Black"></Label>-->
+                                        </VerticalStackLayout>
+                                        <!--<Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" SemanticProperties.Description="Details" />-->
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </ScrollView>
+            </Grid>
+            <Grid Grid.Column="1" Grid.Row="2" ColumnDefinitions="*,*">
+                <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0" Command="{Binding BackCommand}"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

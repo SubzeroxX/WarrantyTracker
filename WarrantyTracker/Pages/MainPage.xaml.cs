@@ -8,6 +8,8 @@ namespace WarrantyTracker
     public partial class MainPage : ContentPage
     {
         MainPageViewModel viewModel;
+        private bool hasLoaded;
+
         public MainPage(MainPageViewModel viewModel)
         {
             InitializeComponent();
@@ -18,6 +20,14 @@ namespace WarrantyTracker
         private async void OnContentPageLoaded(object sender, EventArgs e)
         {
             await viewModel.LoadAsync();
+            hasLoaded = true;
+        }
+
+        protected override async void OnNavigatedTo(NavigatedToEventArgs args)
+        {
+            base.OnNavigatedTo(args);
+            if (hasLoaded)
+                await viewModel.RefreshAsync();
         }
     }
 }

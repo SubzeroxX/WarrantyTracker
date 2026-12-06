@@ -39,14 +39,16 @@ namespace WarrantyTracker.ViewModels
         [ObservableProperty]
         private int imageCount;
         private readonly IService<Brand> _brandService;
-        private readonly IService<Product> _productService;
+        private readonly ProductService _productService;
         private readonly ProductImageService _productImageService;
+        private readonly ProductDocumentService _productDocumentService;
 
-        public DetailsPageViewModel(IService<Brand> brandService, ProductImageService productImageService, IService<Product> productService)
+        public DetailsPageViewModel(IService<Brand> brandService, ProductImageService productImageService, ProductService productService, ProductDocumentService productDocumentService )
         {
             _brandService = brandService;
             _productImageService = productImageService;
             _productService = productService;
+            _productDocumentService = productDocumentService;
         }
 
         async partial void OnEditedProductChanged(Product value)
@@ -65,6 +67,11 @@ namespace WarrantyTracker.ViewModels
             List<Models.Image> images = await _productImageService.GetImagesByProductIdAsync(DisplayProduct.Id);
             DisplayProduct.Images.Clear();
             images.ForEach(DisplayProduct.Images.Add);
+
+            List<Document> documents = await _productDocumentService.GetDocumentsByProductIdAsync(DisplayProduct.Id);
+            DisplayProduct.Documents.Clear();
+            documents.ForEach(DisplayProduct.Documents.Add);
+
             CurrentImageIndex = 0;
             ImageCount = DisplayProduct.Images.Count;
             PreviousImageCommand.NotifyCanExecuteChanged();
@@ -81,6 +88,22 @@ namespace WarrantyTracker.ViewModels
         public async Task NextImage()
         {
             CurrentImageIndex++;
+        }
+        [RelayCommand]
+        public async Task Invoice()
+        {
+            if (DisplayProduct is null)
+                return;
+
+            List<Document> documents = await _productDocumentService.GetDocumentsByProductIdAsync(DisplayProduct.Id);
+            DisplayProduct.Documents.Clear();
+            documents.ForEach(DisplayProduct.Documents.Add);
+
+            ShellNavigationQueryParameters navigationParameter = new()
+            {
+                { "InvoiceCollection", DisplayProduct.Documents }
+            };
+            await Shell.Current.GoToAsync(nameof(InvoicePage), navigationParameter);
         }
         [RelayCommand]
         public async Task Back()
