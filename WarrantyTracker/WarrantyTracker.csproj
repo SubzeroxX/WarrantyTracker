@@ -101,6 +101,7 @@
 	  <MauiImage Include="Resources\Icons\plus.svg" />
 	  <MauiImage Include="Resources\Icons\right_arrow.svg" />
 	  <MauiImage Include="Resources\Icons\share.svg" />
+	  <MauiImage Include="Resources\Icons\trash.svg" />
 	</ItemGroup>
 
 	<ItemGroup>

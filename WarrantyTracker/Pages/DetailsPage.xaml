@@ -91,7 +91,20 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding MapClickCommand}" />
                             </Grid.GestureRecognizers>
-                            <WebView Source="{Binding MapSource}" IsVisible="{Binding IsMapShown}" InputTransparent="True" />
+                            <Image Source="map.png" Aspect="AspectFill" InputTransparent="True" />
+                            <Border IsVisible="{Binding IsMapShown, Converter={StaticResource InvertBoolean}}" Stroke="#BFFFFFFF" StrokeThickness="1.5" StrokeShape="RoundRectangle 21" InputTransparent="True">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                                        <GradientStop Color="#40FFFFFF" Offset="0.0" />
+                                        <GradientStop Color="#80FFFFFF" Offset="0.5" />
+                                        <GradientStop Color="#33FFFFFF" Offset="1.0" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Border.Shadow>
+                                    <Shadow Brush="#FFFFFF" Opacity="0.18" Radius="7" Offset="-3,3" />
+                                </Border.Shadow>
+                            </Border>
+                            <WebView Source="{Binding MapSource}" IsVisible="{Binding IsMapShown}" BackgroundColor="Transparent" InputTransparent="True" />
                             <Button Text="Megjelenítés" CornerRadius="41" HorizontalOptions="Center" VerticalOptions="Center" BackgroundColor="Grey" Command="{Binding ShowMapCommand}" IsVisible="{Binding IsMapShown, Converter={StaticResource InvertBoolean}}" />
                         </Grid>
                     </Border>
