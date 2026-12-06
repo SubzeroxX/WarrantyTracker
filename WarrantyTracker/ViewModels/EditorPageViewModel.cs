@@ -63,16 +63,6 @@ namespace WarrantyTracker.ViewModels
                     DateOfPurchase = DateTime.Now,
                     Note = "nincs",
                 }.GetCopy();
-
-            if (EditProduct is not null)
-            {
-                DraftProduct.Images = new ObservableCollection<Models.Image>(
-                    EditProduct.Images.Select(image => new Models.Image
-                    {
-                        Id = image.Id,
-                        FilePath = image.FilePath
-                    }));
-            }
         }
 
         [RelayCommand]
@@ -159,8 +149,14 @@ namespace WarrantyTracker.ViewModels
                 return;
             FileResult? result = await FilePicker.Default.PickAsync(new PickOptions
             {
-                FileTypes = FilePickerFileType.Images,
-                PickerTitle = "Válassz dokumentumot"
+                FileTypes = new FilePickerFileType(new Dictionary<DevicePlatform, IEnumerable<string>>
+                {
+                    [DevicePlatform.Android] = ["application/pdf", "image/*"],
+                    [DevicePlatform.iOS] = ["com.adobe.pdf", "public.image"],
+                    [DevicePlatform.MacCatalyst] = ["com.adobe.pdf", "public.image"],
+                    [DevicePlatform.WinUI] = [".pdf", ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".heic"]
+                }),
+                PickerTitle = "Válassz dokumentumot vagy képet"
             });
             if (result != null)
             {
