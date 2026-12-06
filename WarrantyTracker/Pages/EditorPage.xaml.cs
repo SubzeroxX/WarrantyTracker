@@ -16,6 +16,7 @@ public partial class EditorPage : ContentPage
     {
         await viewModel.LoadAsync();
     }
+
     protected override void OnNavigatedTo(NavigatedToEventArgs args)
     {
         base.OnNavigatedTo(args);

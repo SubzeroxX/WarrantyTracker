@@ -49,7 +49,14 @@
                                         </Border>
                                         <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
                                             <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
-                                            <Label Text="{Binding ShopName}" FontSize="Small" TextColor="Black"></Label>
+                                            <Label FontSize="Small" TextColor="Black">
+                                                <Label.Text>
+                                                    <MultiBinding StringFormat="{}{0}, {1}">
+                                                        <Binding Path="ShopName" />
+                                                        <Binding Path="ShopAddress" />
+                                                    </MultiBinding>
+                                                </Label.Text>
+                                            </Label>
                                             <Label Text="{Binding Note}" FontSize="Caption" TextColor="Black"></Label>
                                             <Label FontSize="Small">
                                                 <Label.Text>

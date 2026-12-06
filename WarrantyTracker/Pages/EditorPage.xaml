@@ -52,10 +52,40 @@
                         <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
                             <Label Grid.Column="0" Text="Üzlet:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                             <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                <Entry Placeholder="Lidl, 1131 Váci út 101." Text="{Binding DraftProduct.ShopName}" Margin="10,0" TextColor="Black"/>
+                                <Entry Placeholder="Üzlet neve" Text="{Binding ShopNameInput, Mode=TwoWay}" Margin="10,0" TextColor="Black"/>
                             </Border>
-                            <Button Grid.Column="1" CornerRadius="90" HorizontalOptions="End" ImageSource="map_pin.png" FontSize="Body" TextColor="Black" Background="LightGrey" BorderWidth="0" MaximumHeightRequest="40"/>
                         </Grid>
+                        <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
+                            <Label Grid.Column="0" Text="Cím:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
+                            <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
+                                <Entry Placeholder="Város, utca, házszám" Text="{Binding ShopAddressInput, Mode=TwoWay}" Margin="10,0" TextColor="Black"/>
+                            </Border>
+                        </Grid>
+                        <Label Text="{Binding PlaceSearchMessage}" IsVisible="{Binding PlaceSearchMessage, Converter={StaticResource StringNotEmptyConverter}}" FontSize="Small" TextColor="DarkRed"/>
+                        <Border IsVisible="{Binding IsPlaceSearchVisible}" Stroke="#E3E8EF" StrokeThickness="1" StrokeShape="RoundRectangle 16" BackgroundColor="White" Padding="0" Margin="0,0,0,4">
+                            <Border.Shadow>
+                                <Shadow Brush="#000000" Opacity="0.16" Radius="12" Offset="0,4"/>
+                            </Border.Shadow>
+                            <CollectionView ItemsSource="{Binding PlaceSuggestions}" SelectionMode="Single" SelectedItem="{x:Null}" SelectionChangedCommand="{Binding SelectShopPlaceCommand}" SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}" HeightRequest="204" Margin="0,4">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="12,10" ColumnSpacing="12">
+                                            <Border Grid.Column="0" WidthRequest="38" HeightRequest="38" StrokeThickness="0" StrokeShape="RoundRectangle 19" BackgroundColor="#EFF6FF" VerticalOptions="Center">
+                                                <Label Text="⌖" FontSize="23" TextColor="#2563EB" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                            </Border>
+                                            <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="14" TextColor="#1F2937" LineBreakMode="TailTruncation"/>
+                                                <Label Text="{Binding Address}" FontSize="12" TextColor="#6B7280" LineBreakMode="TailTruncation"/>
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="2" Text="›" FontSize="24" TextColor="#9CA3AF" VerticalOptions="Center"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Border>
+                        <!--<Label Text="{Binding DraftProduct.Latitude, StringFormat='Lat: {0:F6}'}" FontSize="Small" TextColor="Gray"/>-->
+                        <!--<Label Text="{Binding DraftProduct.Longitude, StringFormat='Lng: {0:F6}'}" FontSize="Small" TextColor="Gray"/>-->
+                        <Label Text="Search data © OpenStreetMap contributors" FontSize="Micro" TextColor="Gray"/>
                         <!-- Date of purchase -->
                         <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
                             <Label Grid.Column="0" Text="Vásárlás dátuma:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>

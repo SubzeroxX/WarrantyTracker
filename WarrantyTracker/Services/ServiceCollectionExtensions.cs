@@ -31,6 +31,7 @@ namespace WarrantyTracker.Services
             services.AddSingleton<ProductDocumentService>();
             services.AddSingleton<IJoinService<ProductDocument>>(provider => provider.GetRequiredService<ProductDocumentService>());
             services.AddSingleton<ProductImageService>();
+            services.AddSingleton<IShopPlaceService, OpenStreetMapPlaceService>();
             services.AddTransient<DatabaseSeeder>(); //SEEDER
             return services;
         }

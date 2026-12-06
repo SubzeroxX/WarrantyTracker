@@ -4,7 +4,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Text;
+using System.Net;
+using System.Net.Http;
+using System.Text.Json;
 using WarrantyTracker.Models;
 using WarrantyTracker.Pages;
 using WarrantyTracker.Services;
@@ -22,6 +24,16 @@ namespace WarrantyTracker.ViewModels
 
         [ObservableProperty]
         private string windowTitle;
+        [ObservableProperty]
+        private string shopNameInput = string.Empty;
+        [ObservableProperty]
+        private string shopAddressInput = string.Empty;
+        [ObservableProperty]
+        private ObservableCollection<ShopPlaceSuggestion> placeSuggestions = new();
+        [ObservableProperty]
+        private string placeSearchMessage = string.Empty;
+        [ObservableProperty]
+        private bool isPlaceSearchVisible;
         public ObservableCollection<string> BrandNames { get; set; }
         public ObservableCollection<string> CategoryNames { get; set; }
         public ObservableCollection<string> WarrantyTypes { get; set; }
@@ -38,11 +50,15 @@ namespace WarrantyTracker.ViewModels
         private readonly IService<Brand> _brandService;
         private readonly IService<Category> _categoryService;
         private readonly IService<WarrantyType> _warrantyTypeService;
-        public EditorPageViewModel(IService<Brand> brandService, IService<Category> categoryService, IService<WarrantyType> warrantyTypeService)
+        private readonly IShopPlaceService _shopPlaceService;
+        private CancellationTokenSource? _placeSearchCancellation;
+        private bool _isApplyingPlaceSelection;
+        public EditorPageViewModel(IService<Brand> brandService, IService<Category> categoryService, IService<WarrantyType> warrantyTypeService, IShopPlaceService shopPlaceService)
         {
             _brandService = brandService;
             _categoryService = categoryService;
             _warrantyTypeService = warrantyTypeService;
+            _shopPlaceService = shopPlaceService;
             BrandNames = new();
             CategoryNames = new();
             WarrantyTypes = new();
@@ -61,8 +77,117 @@ namespace WarrantyTracker.ViewModels
                 new Product()
                 {
                     DateOfPurchase = DateTime.Now,
-                    Note = "nincs",
+                    Note = "",
                 }.GetCopy();
+
+            _isApplyingPlaceSelection = true;
+            try
+            {
+                ShopNameInput = DraftProduct.ShopName ?? string.Empty;
+                ShopAddressInput = DraftProduct.ShopAddress ?? string.Empty;
+            }
+            finally
+            {
+                _isApplyingPlaceSelection = false;
+            }
+        }
+
+        partial async void OnShopNameInputChanged(string value)
+        {
+            DraftProduct.ShopName = value;
+            if (_isApplyingPlaceSelection)
+                return;
+            await SearchPlacesAsync();
+        }
+
+        partial async void OnShopAddressInputChanged(string value)
+        {
+            DraftProduct.ShopAddress = value;
+            if (_isApplyingPlaceSelection)
+                return;
+            await SearchPlacesAsync();
+        }
+
+        private async Task SearchPlacesAsync()
+        {
+            _placeSearchCancellation?.Cancel();
+            var cancellation = new CancellationTokenSource();
+            _placeSearchCancellation = cancellation;
+            PlaceSuggestions.Clear();
+            PlaceSearchMessage = string.Empty;
+
+            string query = string.Join(" ", new[] { DraftProduct.ShopName, DraftProduct.ShopAddress }
+                .Where(value => !string.IsNullOrWhiteSpace(value)));
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                _placeSearchCancellation = null;
+                IsPlaceSearchVisible = false;
+                cancellation.Dispose();
+                return;
+            }
+
+            try
+            {
+                await Task.Delay(500, cancellation.Token);
+                IReadOnlyList<ShopPlaceSuggestion> results = await _shopPlaceService.SearchAsync(query, cancellation.Token);
+                if (_placeSearchCancellation != cancellation)
+                    return;
+
+                foreach (ShopPlaceSuggestion result in results)
+                    PlaceSuggestions.Add(result);
+                IsPlaceSearchVisible = PlaceSuggestions.Count > 0;
+                if (PlaceSuggestions.Count == 0)
+                    PlaceSearchMessage = "Nem található üzlet.";
+            }
+            catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+            {
+            }
+            catch (WebException) when (cancellation.IsCancellationRequested)
+            {
+            }
+            catch (HttpRequestException) when (cancellation.IsCancellationRequested)
+            {
+            }
+            catch (HttpRequestException)
+            {
+                if (_placeSearchCancellation == cancellation)
+                    PlaceSearchMessage = "Az OpenStreetMap keresés nem érhető el. Ellenőrizd az internetkapcsolatot.";
+            }
+            catch (JsonException)
+            {
+                if (_placeSearchCancellation == cancellation)
+                    PlaceSearchMessage = "Az OpenStreetMap válasza nem olvasható.";
+            }
+            finally
+            {
+                if (_placeSearchCancellation == cancellation)
+                    _placeSearchCancellation = null;
+                cancellation.Dispose();
+            }
+        }
+
+        [RelayCommand]
+        private void SelectShopPlace(ShopPlaceSuggestion? suggestion)
+        {
+            if (suggestion is null)
+                return;
+
+            _placeSearchCancellation?.Cancel();
+            _isApplyingPlaceSelection = true;
+            try
+            {
+                ShopNameInput = suggestion.Name;
+                ShopAddressInput = suggestion.Address;
+                DraftProduct.Latitude = suggestion.Latitude;
+                DraftProduct.Longitude = suggestion.Longitude;
+                PlaceSuggestions.Clear();
+                PlaceSearchMessage = string.Empty;
+                IsPlaceSearchVisible = false;
+            }
+            finally
+            {
+                _isApplyingPlaceSelection = false;
+            }
         }
 
         [RelayCommand]
