@@ -15,7 +15,7 @@ namespace WarrantyTracker.Converters
             if (warrantyAmount <= 0)
                 return "A garancia lejárt.";
 
-            return $"A garancia még {warrantyAmount}{warrantyTypeName}ig érvényes.";
+            return $"A garancia még {warrantyAmount} {warrantyTypeName}ig érvényes.";
         }
 
         public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)

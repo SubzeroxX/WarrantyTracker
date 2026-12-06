@@ -19,10 +19,10 @@ namespace WarrantyTracker.Services
             {
                 ProductImage? productImage = await GetFirstByConditionAsync(pi => pi.ProductId == productId);
                 if (productImage == null)
-                    return new() { FilePath = "" };
+                    return new();
                 Models.Image? image = await _imageService.GetByIdAsync(productImage.ImageId);
                 if(image == null)
-                    return new() { FilePath = "" };
+                    return new();
                 return image;
             });
         }

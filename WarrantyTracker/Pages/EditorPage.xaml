@@ -1,54 +1,58 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WarrantyTracker.Pages.EditorPage">
+             x:Class="WarrantyTracker.Pages.EditorPage"
+             xmlns:models="clr-namespace:WarrantyTracker.Models"
+             xmlns:viewmodels="clr-namespace:WarrantyTracker.ViewModels"
+             x:DataType="viewmodels:EditorPageViewModel"
+             xmlns:converters="clr-namespace:WarrantyTracker.Converters"
+             Loaded="OnContentPageLoaded">
     <Shell.BackButtonBehavior>
         <BackButtonBehavior IsVisible="False"/>
     </Shell.BackButtonBehavior>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
     <Grid>
         <Grid ColumnDefinitions="23*,314*,23*" RowDefinitions="69*,1782*,125*,69*">
             <Grid Grid.Column="1" Grid.Row="1" RowDefinitions="Auto, *">
-                <Label Text="Új termék hozzáadása" HorizontalOptions="Center" FontSize="Large" Margin="0,0,0,15"/>
+                <Label Text="{Binding WindowTitle}" HorizontalOptions="Center" FontSize="Large" Margin="0,0,0,15"/>
 
                 <!-- Scrollable form -->
                 <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
                     <VerticalStackLayout Spacing="12" Padding="0,0,0,30">
-
                         <!-- Product name -->
                         <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
                             <Label Grid.Column="0" Text="Termék neve:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                             <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                <Entry Placeholder="Akkuscsavarozó" Margin="10,0"/>
+                                <Entry Placeholder="Akkuscsavarozó" Margin="10,0" Text="{Binding DraftProduct.Name}"/>
                             </Border>
                         </Grid>
                         <!-- Product brand -->
                         <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
                             <Label Grid.Column="0" Text="Termék márka:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                             <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                <Entry Placeholder="Parkside" Margin="10,0"/>
+                                <Picker Title="Termék márka" TextColor="Black" Margin="8,0" ItemsSource="{Binding BrandNames}" SelectedItem="{Binding DraftProduct.BrandName}"/>
                             </Border>
+                            <Button Grid.Column="1" CornerRadius="90" HorizontalOptions="End" ImageSource="plus.png" FontSize="Body" TextColor="Black" Background="LightGrey" BorderWidth="0" MaximumHeightRequest="40" Command="{Binding AddCategoryCommand}"/>
                         </Grid>
                         <!-- Product category -->
                         <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
                             <Label Grid.Column="0" Text="Termék kategória:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                             <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                <Picker Title="Szerszám" TextColor="Black" Margin="8,0">
-                                    <Picker.ItemsSource>
-                                        <x:Array Type="{x:Type x:String}">
-                                            <x:String>Elektromos kéziszerszámok</x:String>
-                                            <x:String>Kerti gépek</x:String>
-                                            <x:String>Kézi szerszámok</x:String>
-                                            <x:String>Tartozékok</x:String>
-                                        </x:Array>
-                                    </Picker.ItemsSource>
-                                </Picker>
+                                <Picker Title="Termék kategória" TextColor="Black" Margin="8,0" ItemsSource="{Binding CategoryNames}" SelectedItem="{Binding DraftProduct.CategoryName}"/>
                             </Border>
+                            <Button Grid.Column="1" CornerRadius="90" HorizontalOptions="End" ImageSource="plus.png" FontSize="Body" TextColor="Black" Background="LightGrey" BorderWidth="0" MaximumHeightRequest="40" Command="{Binding AddCategoryCommand}"/>
                         </Grid>
                         <!-- Shop -->
                         <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
                             <Label Grid.Column="0" Text="Üzlet:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                             <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                <Entry Placeholder="Lild, 1131 Váci út 101." Margin="10,0"/>
+                                <Entry Placeholder="Lidl, 1131 Váci út 101." Text="{Binding DraftProduct.ShopName}" Margin="10,0"/>
                             </Border>
                             <Button Grid.Column="1" CornerRadius="90" HorizontalOptions="End" ImageSource="map_pin.png" FontSize="Body" TextColor="Black" Background="LightGrey" BorderWidth="0" MaximumHeightRequest="40"/>
                         </Grid>
@@ -56,7 +60,7 @@
                         <Grid ColumnSpacing="5" ColumnDefinitions="Auto,*">
                             <Label Grid.Column="0" Text="Vásárlás dátuma:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                             <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                <DatePicker TextColor="Black" Margin="10,0"/>
+                                <DatePicker TextColor="Black" Margin="10,0" Date="{Binding DraftProduct.DateOfPurchase}" MaximumDate="{Binding TodaysDate}"/>
                             </Border>
                             <Button Grid.Column="1" CornerRadius="90" HorizontalOptions="End" ImageSource="calendar_day.png" FontSize="Body" TextColor="Black" Background="LightGrey" BorderWidth="0" MaximumHeightRequest="40"/>
                         </Grid>
@@ -65,17 +69,9 @@
                             <Label Grid.Column="0" Text="Garancia idő:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                             <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
                                 <Grid ColumnDefinitions="*,Auto,Auto">
-                                    <Entry Grid.Column="0" Placeholder="3" Margin="10,0" TextColor="Black"/>
+                                    <Entry Grid.Column="0" Placeholder="3" Margin="10,0" TextColor="Black" Text="{Binding DraftProduct.WarrantyAmount}"/>
                                     <BoxView Grid.Column="1" WidthRequest="1" Background="Black" VerticalOptions="Fill" Margin="0,8"/>
-                                    <Picker Grid.Column="2" Title="Időtartam" TextColor="Black" Margin="8,0" VerticalOptions="Center" HorizontalOptions="End" SelectedItem="év">
-                                        <Picker.ItemsSource>
-                                            <x:Array Type="{x:Type x:String}">
-                                                <x:String>év</x:String>
-                                                <x:String>hónap</x:String>
-                                                <x:String>nap</x:String>
-                                            </x:Array>
-                                        </Picker.ItemsSource>
-                                    </Picker>
+                                    <Picker Grid.Column="2" Title="Időtartam" TextColor="Black" Margin="8,0" VerticalOptions="Center" HorizontalOptions="End" SelectedItem="{Binding DraftProduct.WarrantyTypeName}" ItemsSource="{Binding WarrantyTypes}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -83,60 +79,58 @@
                         <Grid RowDefinitions="Auto,Auto">
                             <Label Grid.Row="0" Text="Megjegyzés:" FontSize="Body"/>
                             <Border Grid.Row="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" MinimumHeightRequest="60" Margin="0,5,0,0">
-                                <Editor Margin="10,5" Placeholder="Marinak ajándék" TextColor="Black" AutoSize="TextChanges"/>
+                                <Editor Margin="10,5" Placeholder="Marinak ajándék" TextColor="Black" AutoSize="TextChanges" Text="{Binding DraftProduct.Note}"/>
                             </Border>
                         </Grid>
 
                         <!-- Photos -->
                         <Grid RowDefinitions="Auto,Auto">
                             <Label Grid.Row="0" Text="Képek:" FontSize="Body"/>
-                            <ScrollView Grid.Row="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="0,5,0,0">
-                                <HorizontalStackLayout Spacing="10">
-                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90">
-                                        <Button ImageSource="image.png" Scale="3" Background="Transparent"/>
-                                    </Border>
-                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90">
-                                        <Button ImageSource="image.png" Scale="3" Background="Transparent"/>
-                                    </Border>
-                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90">
-                                        <Button ImageSource="image.png" Scale="3" Background="Transparent"/>
-                                    </Border>
-                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90">
-                                        <Button ImageSource="image.png" Scale="3" Background="Transparent"/>
-                                    </Border>
-                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90">
-                                        <Button ImageSource="camera.png" Scale="1.5" Background="Transparent" Opacity="0.5"/>
-                                    </Border>
-                                </HorizontalStackLayout>
-                            </ScrollView>
+                            <HorizontalStackLayout Grid.Row="1" Spacing="10" Margin="0,5,0,0">
+                                <CollectionView ItemsSource="{Binding DraftProduct.Images}"  HorizontalScrollBarVisibility="Never">
+                                    <CollectionView.ItemsLayout>
+                                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate x:DataType="models:Image">
+                                        <DataTemplate x:DataType="models:Image">
+                                            <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90">
+                                                <Button ImageSource="{Binding FilePath}" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.RemoveImageCommand}" CommandParameter="{Binding .}" Background="Transparent"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                                <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="LightGrey" HeightRequest="90" WidthRequest="90" Margin="10,0,0,0">
+                                    <Button ImageSource="camera.png" Scale="1.5" Background="Transparent" Opacity="0.5" Command="{Binding AddImageCommand}"/>
+                                </Border>
+                            </HorizontalStackLayout>
                         </Grid>
                         <!-- Bills -->
                         <Grid RowDefinitions="Auto,Auto">
                             <Label Grid.Row="0" Text="Számlák:" FontSize="Body"/>
-                            <VerticalStackLayout Grid.Row="1" Margin="0,5" Spacing="10">
+                            <VerticalStackLayout Grid.Row="1" Margin="0,5">
+                                <CollectionView ItemsSource="{Binding DraftProduct.Documents}">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="models:Document">
+                                            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2,0,2">
+                                                <Label Grid.Column="0" Text="Név:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
+                                                <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
+                                                    <Entry Margin="10,0" Text="{Binding Name}" Placeholder="Számla neve"/>
+                                                </Border>
+                                                <Button Grid.Column="2" CornerRadius="41" Text="Tallózás" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.AddDocumentCommand}" CommandParameter="{Binding .}" IsVisible="{Binding Location, Converter={StaticResource StringNotEmptyConverter}, ConverterParameter=Invert}" Margin="10,0,0,0"/>
+                                                <Button Grid.Column="2" CornerRadius="41" Text="Eltávolítás" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.RemoveDocumentCommand}" CommandParameter="{Binding .}" IsVisible="{Binding Location, Converter={StaticResource StringNotEmptyConverter}}" Margin="10,0,0,0"/>
+                                                <!--<Button Grid.Column="2" CornerRadius="41" Text="Eltávolítás" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveDocumentCommand}" CommandParameter="{Binding .}" Margin="10,0,0,0"/>-->
+                                            </Grid>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
                                 <!-- Item -->
                                 <Grid ColumnDefinitions="Auto,*,Auto">
-                                    <Label Grid.Column="0" Text="Név:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
+                                    <!--<Label Grid.Column="0" Text="Név:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
                                     <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                        <Entry Placeholder="Akkuscsavarozó" Margin="10,0"/>
-                                    </Border>
-                                    <Button Grid.Column="2" CornerRadius="41" Text="Kiválasztás" Margin="10,0,0,0"/>
-                                </Grid>
-                                <!-- Item -->
-                                <Grid ColumnDefinitions="Auto,*,Auto">
-                                    <Label Grid.Column="0" Text="Név:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
-                                    <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                        <Entry Placeholder="Akkuscsavarozó" Margin="10,0"/>
-                                    </Border>
-                                    <Button Grid.Column="2" CornerRadius="41" Text="Kiválasztás" Margin="10,0,0,0"/>
-                                </Grid>
-                                <!-- Item -->
-                                <Grid ColumnDefinitions="Auto,*,Auto">
-                                    <Label Grid.Column="0" Text="Név:" FontSize="Body" Margin="0,0,10,0" VerticalOptions="Center"/>
-                                    <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 21" HeightRequest="40" BackgroundColor="LightGrey" VerticalOptions="Center">
-                                        <Entry Placeholder="Akkuscsavarozó" Margin="10,0"/>
-                                    </Border>
-                                    <Button Grid.Column="2" CornerRadius="41" Text="Kiválasztás" Margin="10,0,0,0"/>
+                                        <Entry Placeholder="Számla neve" Margin="10,0"/>
+                                    </Border>-->
+                                    <!--Grid.Column="2"-->
+                                    <Button Grid.Column="1" HorizontalOptions="Center" CornerRadius="41" Text="Hozzáadás" Margin="10,0,0,0" Command="{Binding AddEmptyDocumentCommand}"/>
                                 </Grid>
                             </VerticalStackLayout>
                         </Grid>
@@ -144,8 +138,8 @@
                 </ScrollView>
             </Grid>
             <Grid Grid.Column="1" Grid.Row="2" ColumnDefinitions="*,*">
-                <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0"/>
-                <Button CornerRadius="41" Grid.Column="1" Text="Mentés" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0"/>
+                <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0" Command="{Binding BackCommand}"/>
+                <Button CornerRadius="41" Grid.Column="1" Text="Mentés" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0" Command="{Binding SaveCommand}"/>
             </Grid>
         </Grid>
     </Grid>

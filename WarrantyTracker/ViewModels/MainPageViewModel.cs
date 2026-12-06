@@ -19,20 +19,20 @@ public partial class MainPageViewModel : ObservableObject
     Product? selectedProduct;
 
     [ObservableProperty]
-    public Product editedProduct;
+    Product editedProduct;
 
     [ObservableProperty]
     string searchQuery;
     private ProductService _productService;
     private WarrantyTypeService _warrantyTypeService;
     private ProductImageService _productImageService;
-    //private DatabaseSeeder _databaseSeeder; SEEDER
-    public MainPageViewModel(ProductService productService, WarrantyTypeService warrantyTypeService, ProductImageService productImageService/*, DatabaseSeeder databaseSeeder*/)
+    private DatabaseSeeder _databaseSeeder; //SEEDER
+    public MainPageViewModel(ProductService productService, WarrantyTypeService warrantyTypeService, ProductImageService productImageService, DatabaseSeeder databaseSeeder)
     {
         _productService = productService;
         _warrantyTypeService = warrantyTypeService;
         _productImageService = productImageService;
-        //_databaseSeeder = databaseSeeder; SEEDER
+        _databaseSeeder = databaseSeeder; //SEEDER
     }
 
     async partial void OnEditedProductChanged(Product value)
@@ -44,11 +44,11 @@ public partial class MainPageViewModel : ObservableObject
         {
             Products.Remove(SelectedProduct);
             SelectedProduct = null;
-            await _productService.UpdateAsync(value); // TODO: test
+            await _productService.UpdateAsync(value); // TODO: test and implement fully
         }
         else
         {
-            await _productService.CreateAsync(value); // TODO: test
+            await _productService.CreateAsync(value); // TODO: test and implement fully
         }
         Products.Add(value);
     }
@@ -56,16 +56,18 @@ public partial class MainPageViewModel : ObservableObject
     [RelayCommand]
     public async Task LoadAsync()
     {
-        //await _databaseSeeder.SeedAsync(); SEEDER
+        await _databaseSeeder.SeedAsync(); //SEEDER
         List<Product> products = await _productService.GetAllAsync();
         List<WarrantyType> warrantyTypes = await _warrantyTypeService.GetAllAsync();
-        Products = new ObservableCollection<Product>(products);
-        foreach (Product product in Products)
+        foreach (Product product in products)
         {
             product.WarrantyTypeName = warrantyTypes.FirstOrDefault(w => w.Id == product.WarrantyTypeId)?.Name ?? "Unknown";
+            product.WarrantyTypeInDays = warrantyTypes.FirstOrDefault(w => w.Id == product.WarrantyTypeId)?.TypeInDays ?? 0;
             Models.Image image = await _productImageService.GetFirstImageByProductIdAsync(product.Id);
             product.FirstImage = image.FilePath;
         }
+
+        Products = new ObservableCollection<Product>(products);
     }
 
     [RelayCommand]
@@ -88,6 +90,7 @@ public partial class MainPageViewModel : ObservableObject
     public async Task NewProduct()
     {
         // Navigate to the details page with a new product
+        SelectedProduct = null;
         await Shell.Current.GoToAsync(nameof(EditorPage), new Dictionary<string, object>
         {
             { "Product", new Product() }

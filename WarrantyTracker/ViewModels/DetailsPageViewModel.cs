@@ -10,39 +10,63 @@ using WarrantyTracker.Services;
 namespace WarrantyTracker.ViewModels
 {
     [QueryProperty(nameof(DisplayProduct), "DisplayProduct")]
+    [QueryProperty(nameof(EditedProduct), "EditedProduct")]
     public partial class DetailsPageViewModel : ObservableObject
     {
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(PreviousImageCommand))]
         [NotifyCanExecuteChangedFor(nameof(NextImageCommand))]
-        private Product displayProduct;
+        private Product displayProduct = new();
         partial void OnDisplayProductChanged(Product value)
         {
             PreviousImageCommand.NotifyCanExecuteChanged();
             NextImageCommand.NotifyCanExecuteChanged();
+            ImageCount = value?.Images?.Count ?? 0;
         }
+
+        [ObservableProperty]
+        Product editedProduct;
+
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(PreviousImageCommand))]
         [NotifyCanExecuteChangedFor(nameof(NextImageCommand))]
-        private int currentImageIndex = 0;
-        private bool CanGoPreviousImage() => DisplayProduct.Images is not null && DisplayProduct.Images.Count > 0 && CurrentImageIndex > 0;
-        private bool CanGoNextImage() => DisplayProduct.Images is not null && DisplayProduct.Images.Count > 0 && CurrentImageIndex < DisplayProduct.Images.Count - 1;
+        [NotifyPropertyChangedFor(nameof(CurrentImageNumber))]
+        private int currentImageIndex;
+        public int CurrentImageNumber => CurrentImageIndex + 1;
+        private bool CanGoPreviousImage() => DisplayProduct.Images is not null && CurrentImageIndex > 0;
+        private bool CanGoNextImage() => DisplayProduct.Images is not null && CurrentImageIndex < DisplayProduct.Images.Count - 1;
 
+        [ObservableProperty]
+        private int imageCount;
         private readonly IService<Brand> _brandService;
+        private readonly IService<Product> _productService;
         private readonly ProductImageService _productImageService;
 
-        public DetailsPageViewModel(IService<Brand> brandService, ProductImageService productImageService)
+        public DetailsPageViewModel(IService<Brand> brandService, ProductImageService productImageService, IService<Product> productService)
         {
             _brandService = brandService;
             _productImageService = productImageService;
+            _productService = productService;
+        }
+
+        async partial void OnEditedProductChanged(Product value)
+        {
+            if(value is null)
+                return;
+
+            await _productService.UpdateAsync(value);
+            DisplayProduct = value;
         }
 
         public async Task LoadAsync()
         {
             Brand? brandName = await _brandService.GetByIdAsync(DisplayProduct.BrandId);
             DisplayProduct.BrandName = brandName?.Name ?? "Unknown";
-            DisplayProduct.Images = await _productImageService.GetImagesByProductIdAsync(DisplayProduct.Id);
-
+            List<Models.Image> images = await _productImageService.GetImagesByProductIdAsync(DisplayProduct.Id);
+            DisplayProduct.Images.Clear();
+            images.ForEach(DisplayProduct.Images.Add);
+            CurrentImageIndex = 0;
+            ImageCount = DisplayProduct.Images.Count;
             PreviousImageCommand.NotifyCanExecuteChanged();
             NextImageCommand.NotifyCanExecuteChanged();
         }
@@ -50,13 +74,13 @@ namespace WarrantyTracker.ViewModels
         [RelayCommand(CanExecute = nameof(CanGoPreviousImage))]
         public async Task PreviousImage()
         {
-            CurrentImageIndex = (CurrentImageIndex - 1 + DisplayProduct.Images.Count) % DisplayProduct.Images.Count;
+            CurrentImageIndex--;
         }
 
         [RelayCommand(CanExecute = nameof(CanGoNextImage))]
         public async Task NextImage()
         {
-            CurrentImageIndex = (CurrentImageIndex + 1) % DisplayProduct.Images.Count;
+            CurrentImageIndex++;
         }
         [RelayCommand]
         public async Task Back()

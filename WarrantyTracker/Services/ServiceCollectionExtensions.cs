@@ -22,11 +22,15 @@ namespace WarrantyTracker.Services
             services.AddSingleton<IService<Category>, CategoryService>();
             services.AddSingleton<IService<Document>, DocumentService>();
             services.AddSingleton<WarrantyTypeService>();
+            services.AddSingleton<IService<WarrantyType>>(provider => provider.GetRequiredService<WarrantyTypeService>());
             services.AddSingleton<ProductService>();
+            services.AddSingleton<IService<Product>>(provider => provider.GetRequiredService<ProductService>());
             services.AddSingleton<ImageService>();
-            services.AddSingleton<IJoinService<ProductDocument>, ProductDocumentService>();
+            services.AddSingleton<IService<Models.Image>>(provider => provider.GetRequiredService<ImageService>());
+            services.AddSingleton<ProductDocumentService>();
+            services.AddSingleton<IJoinService<ProductDocument>>(provider => provider.GetRequiredService<ProductDocumentService>());
             services.AddSingleton<ProductImageService>();
-            // services.AddSingleton<DatabaseSeeder>(); SEEDER
+            services.AddTransient<DatabaseSeeder>(); //SEEDER
             return services;
         }
 
@@ -36,6 +40,8 @@ namespace WarrantyTracker.Services
             services.AddSingleton<MainPage>();
             services.AddTransient<DetailsPageViewModel>();
             services.AddTransient<DetailsPage>();
+            services.AddTransient<EditorPageViewModel>();
+            services.AddTransient<EditorPage>();
             return services;
         }
     }

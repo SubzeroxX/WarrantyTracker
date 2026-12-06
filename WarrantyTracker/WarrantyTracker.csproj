@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
@@ -43,7 +43,11 @@
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+        <!--
+        <AndroidFastDeployment Condition="'$(Configuration)' == 'Debug' and '$(TargetFramework)' == 'net10.0-android'">false</AndroidFastDeployment>
+		<AndroidStoreUncompressedFileExtensions Condition="'$(TargetFramework)' == 'net10.0-android'">.so;$(AndroidStoreUncompressedFileExtensions)</AndroidStoreUncompressedFileExtensions>
+        -->
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
@@ -72,6 +76,7 @@
 	  <MauiAsset Remove="Resources\Icons\camera.svg" />
 	  <MauiAsset Remove="Resources\Icons\image.svg" />
 	  <MauiAsset Remove="Resources\Icons\map_pin.svg" />
+	  <MauiAsset Remove="Resources\Icons\plus.svg" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -90,6 +95,7 @@
       <MauiImage Include="Resources\Icons\map_pin.svg" />
 	  <MauiImage Include="Resources\Icons\more_arrow.svg" />
 	  <MauiImage Include="Resources\Icons\pencil.svg" />
+	  <MauiImage Include="Resources\Icons\plus.svg" />
 	  <MauiImage Include="Resources\Icons\right_arrow.svg" />
 	</ItemGroup>
 

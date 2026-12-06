@@ -11,6 +11,7 @@
     <ContentPage.Resources>
         <ResourceDictionary>
             <converters:WarrantyDateConverter x:Key="WarrantyDateConverter" />
+            <converters:WarrantyDateColorConverter x:Key="WarrantyDateColorConverter" />
         </ResourceDictionary>
     </ContentPage.Resources>
     <Grid>
@@ -37,19 +38,26 @@
                             <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
                                 <Grid ColumnDefinitions="Auto, *, Auto">
                                     <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
-                                        <Image Source="p210_210p.png" Aspect="AspectFit"/>
+                                        <Image Source="{Binding FirstImage}" Aspect="AspectFit"/>
                                     </Border>
                                     <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
                                         <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
                                         <Label Text="{Binding ShopName}" FontSize="Small" TextColor="Black"></Label>
                                         <Label Text="{Binding Note}" FontSize="Caption" TextColor="Black"></Label>
-                                        <Label FontSize="Small" TextColor="#008B05">
+                                        <Label FontSize="Small">
                                             <Label.Text>
                                                 <MultiBinding Converter="{StaticResource WarrantyDateConverter}">
                                                     <Binding Path="WarrantyAmount" />
                                                     <Binding Path="WarrantyTypeName" />
                                                 </MultiBinding>
                                             </Label.Text>
+                                            <Label.TextColor>
+                                                <MultiBinding Converter="{StaticResource WarrantyDateColorConverter}">
+                                                    <Binding Path="WarrantyAmount" />
+                                                    <Binding Path="WarrantyTypeInDays" />
+                                                    <Binding Path="DateOfPurchase" />
+                                                </MultiBinding>
+                                            </Label.TextColor>
                                         </Label>
                                     </VerticalStackLayout>
                                     <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" SemanticProperties.Description="Details" />

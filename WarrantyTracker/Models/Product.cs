@@ -1,4 +1,5 @@
 using System;
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using SQLite;
 namespace WarrantyTracker.Models;
@@ -46,21 +47,16 @@ public partial class Product : ModelBase<Product>
 
     [Ignore]
     [ObservableProperty]
-    public partial List<Image> Images { get; set; } = new();
-    partial void OnImagesChanged(List<Image> value)
-    {
-        FirstImage = value?.Count > 0 ? value[0].FilePath : "";
-        ImageCount = value?.Count ?? 0;
-    }
-    [Ignore]
-    [ObservableProperty]
-    public partial int ImageCount { get; set; } = 0;
+    public partial ObservableCollection<Image> Images { get; set; } = [];
 
     [Ignore]
-    [ObservableProperty]
-    public partial List<Document> Documents { get; set; }
+    public ObservableCollection<Document> Documents { get; set; } = [];
 
     [Ignore]
     [ObservableProperty]
     public partial string WarrantyTypeName { get; set; }
+
+    [Ignore]
+    [ObservableProperty]
+    public partial int WarrantyTypeInDays { get; set; }
 }
