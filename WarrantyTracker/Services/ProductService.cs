@@ -13,18 +13,24 @@ namespace WarrantyTracker.Services
         private readonly ProductImageService _productImageService;
         private readonly IService<Document> _documentService;
         private readonly IService<Models.Image> _imageService;
+        private readonly IService<Category> _categoryService;
+        private readonly IService<Brand> _brandService;
         public ProductService(
             IDatabaseExecutor databaseExecutor,
             ProductDocumentService productDocumentService,
             ProductImageService productImageService,
             IService<Document> documentService,
-            IService<Models.Image> imageService
+            IService<Models.Image> imageService,
+            IService<Category> categoryService,
+            IService<Brand> brandService
             ) : base(databaseExecutor)
         {
             _productDocumentService = productDocumentService;
             _productImageService = productImageService;
             _documentService = documentService;
             _imageService = imageService;
+            _categoryService = categoryService;
+            _brandService = brandService;
         }
 
         public override async Task<Product> CreateAsync(Product target)
@@ -32,7 +38,6 @@ namespace WarrantyTracker.Services
             var createdProduct = await base.CreateAsync(target);
             return await _databaseExecutor.ExecuteAsync(async () =>
             {
-
                 if(target.Documents is { Count: > 0})
                     await SaveDocumentsAsync([.. target.Documents], target.Id);
                 if(target.Images is { Count: > 0})
@@ -56,6 +61,29 @@ namespace WarrantyTracker.Services
 
                 return target;
             });
+        }
+
+        public override async Task<bool> DeleteAsync(Product target)
+        {
+            if (!await base.DeleteAsync(target))
+                return false;
+
+            var remainingProducts = await GetAllAsync();
+            if (!remainingProducts.Any(product => product.CategoryId == target.CategoryId))
+            {
+                var category = await _categoryService.GetByIdAsync(target.CategoryId);
+                if (category is not null)
+                    await _categoryService.DeleteAsync(category);
+            }
+
+            if (!remainingProducts.Any(product => product.BrandId == target.BrandId))
+            {
+                var brand = await _brandService.GetByIdAsync(target.BrandId);
+                if(brand is not null)
+                    await _brandService.DeleteAsync(brand);
+            }
+
+            return true;
         }
 
         private async Task RemoveDeletedImagesAsync(Product product)
@@ -82,8 +110,8 @@ namespace WarrantyTracker.Services
                 foreach (var link in removedImageLinks)
                     await _productImageService.UnlinkAsync(link);
 
-                if (image is not null && linksFromOtherProducts.Count == 0 && !await _imageService.DeleteAsync(image))
-                    throw new InvalidOperationException($"Could not delete image {image.Id} from the database.");
+                if (image is not null && linksFromOtherProducts.Count == 0)
+                    await _imageService.DeleteAsync(image);
             }
         }
 
@@ -109,17 +137,17 @@ namespace WarrantyTracker.Services
 
                 if (document is not null && linksFromOtherProducts.Count == 0)
                 {
-                    if (!await _documentService.DeleteAsync(document))
-                        throw new InvalidOperationException($"Could not delete document {document.Id} from the database.");
+                    await _documentService.DeleteAsync(document);
 
-                    File.Delete(document.Location);
+                    if (!string.IsNullOrWhiteSpace(document.Location))
+                        File.Delete(document.Location);
                 }
             }
         }
 
         private async Task SaveDocumentsAsync(List<Document> documents, int productId)
         {
-            foreach (Document document in documents)
+            foreach (Document document in documents.FindAll(x => x.Name != "" && x.Location != ""))
             {
                 if (document.Id == 0 || await _documentService.GetByIdAsync(document.Id) is null)
                     await _documentService.CreateAsync(document);

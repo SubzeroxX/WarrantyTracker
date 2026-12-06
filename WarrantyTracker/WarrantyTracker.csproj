@@ -67,11 +67,12 @@
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 
-        <!-- Icons -->
-        <MauiAsset Include="Resources\Icons\*" />
+		<!-- Icons -->
+		<MauiAsset Include="Resources\Icons\*" />
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiAsset Remove="Resources\Icons\trash.svg" />
 	  <MauiAsset Remove="Resources\Icons\calendar_day.svg" />
 	  <MauiAsset Remove="Resources\Icons\camera.svg" />
 	  <MauiAsset Remove="Resources\Icons\file.svg" />
@@ -99,6 +100,7 @@
 	  <MauiImage Include="Resources\Icons\pencil.svg" />
 	  <MauiImage Include="Resources\Icons\plus.svg" />
 	  <MauiImage Include="Resources\Icons\right_arrow.svg" />
+	  <MauiImage Include="Resources\Icons\trash.svg" />
 	</ItemGroup>
 
 	<ItemGroup>

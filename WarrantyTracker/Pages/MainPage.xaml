@@ -22,47 +22,55 @@
                 <VerticalStackLayout Margin="0,0,0,20">
                     <Grid ColumnDefinitions="199*,*,29*">
                         <Border Stroke="White" StrokeShape="RoundRectangle 41" Grid.Column="0" Margin="0,0,10,0">
-                            <Entry Placeholder="Search..." Margin="10,0,0,0" />
+                            <Entry Placeholder="Kereső..." Margin="10,0,0,0" Text="{Binding SearchQuery}"/>
                         </Border>
                         <Button Grid.Column="2" CornerRadius="41" ImageSource="funnel.png"/>
                     </Grid>
                 </VerticalStackLayout>
                 <!-- Items -->
 
-                <CollectionView Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" SelectionMode="Single" SelectionChangedCommand="{Binding ProductDetailsCommand}" SelectionChangedCommandParameter="{Binding SelectedProduct}">
+                <CollectionView Grid.Row="1" Grid.Column="1" ItemsSource="{Binding DisplayProducts}">
                     <CollectionView.ItemsLayout>
                         <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
                     </CollectionView.ItemsLayout>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="models:Product">
-                            <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
-                                <Grid ColumnDefinitions="Auto, *, Auto">
-                                    <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
-                                        <Image Source="{Binding FirstImage}" Aspect="AspectFit"/>
-                                    </Border>
-                                    <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
-                                        <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
-                                        <Label Text="{Binding ShopName}" FontSize="Small" TextColor="Black"></Label>
-                                        <Label Text="{Binding Note}" FontSize="Caption" TextColor="Black"></Label>
-                                        <Label FontSize="Small">
-                                            <Label.Text>
-                                                <MultiBinding Converter="{StaticResource WarrantyDateConverter}">
-                                                    <Binding Path="WarrantyAmount" />
-                                                    <Binding Path="WarrantyTypeName" />
-                                                </MultiBinding>
-                                            </Label.Text>
-                                            <Label.TextColor>
-                                                <MultiBinding Converter="{StaticResource WarrantyDateColorConverter}">
-                                                    <Binding Path="WarrantyAmount" />
-                                                    <Binding Path="WarrantyTypeInDays" />
-                                                    <Binding Path="DateOfPurchase" />
-                                                </MultiBinding>
-                                            </Label.TextColor>
-                                        </Label>
-                                    </VerticalStackLayout>
-                                    <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" SemanticProperties.Description="Details" />
-                                </Grid>
-                            </Border>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" BackgroundColor="Transparent">
+                                <Grid.GestureRecognizers>
+                                    <SwipeGestureRecognizer Direction="Left" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.HideDeleteCommand}" CommandParameter="{Binding .}" />
+                                    <SwipeGestureRecognizer Direction="Right" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.ShowDeleteCommand}" CommandParameter="{Binding .}" />
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.ProductDetailsCommand}" CommandParameter="{Binding .}"/>
+                                </Grid.GestureRecognizers>
+                                <Button Grid.Column="0" ImageSource="trash.png" Scale="1.5" IsVisible="{Binding IsDeleteVisible}" BackgroundColor="#D92D20" CornerRadius="21" HeightRequest="20" WidthRequest="20" VerticalOptions="Center" Margin="12,0,10,0" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.DeleteProductCommand}" CommandParameter="{Binding .}" />
+                                <Border Grid.Column="1" StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
+                                    <Grid ColumnDefinitions="Auto, *, Auto">
+                                        <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                                            <Image Source="{Binding FirstImage}" Aspect="AspectFit"/>
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
+                                            <Label Text="{Binding ShopName}" FontSize="Small" TextColor="Black"></Label>
+                                            <Label Text="{Binding Note}" FontSize="Caption" TextColor="Black"></Label>
+                                            <Label FontSize="Small">
+                                                <Label.Text>
+                                                    <MultiBinding Converter="{StaticResource WarrantyDateConverter}">
+                                                        <Binding Path="WarrantyAmount" />
+                                                        <Binding Path="WarrantyTypeName" />
+                                                    </MultiBinding>
+                                                </Label.Text>
+                                                <Label.TextColor>
+                                                    <MultiBinding Converter="{StaticResource WarrantyDateColorConverter}">
+                                                        <Binding Path="WarrantyAmount" />
+                                                        <Binding Path="WarrantyTypeInDays" />
+                                                        <Binding Path="DateOfPurchase" />
+                                                    </MultiBinding>
+                                                </Label.TextColor>
+                                            </Label>
+                                        </VerticalStackLayout>
+                                        <Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" SemanticProperties.Description="Details" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>

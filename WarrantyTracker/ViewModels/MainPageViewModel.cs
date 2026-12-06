@@ -13,6 +13,8 @@ namespace WarrantyTracker.ViewModels;
 public partial class MainPageViewModel : ObservableObject
 {
     [ObservableProperty]
+    ObservableCollection<Product> displayProducts;
+    [ObservableProperty]
     ObservableCollection<Product> products;
 
     [ObservableProperty]
@@ -44,19 +46,32 @@ public partial class MainPageViewModel : ObservableObject
         {
             Products.Remove(SelectedProduct);
             SelectedProduct = null;
-            await _productService.UpdateAsync(value); // TODO: test and implement fully
+            await _productService.UpdateAsync(value);
         }
         else
         {
-            await _productService.CreateAsync(value); // TODO: test and implement fully
+            await _productService.CreateAsync(value);
         }
         Products.Add(value);
+    }
+    async partial void OnProductsChanged(ObservableCollection<Product> value)
+    {
+        DisplayProducts = new ObservableCollection<Product>(value);
+    }
+    async partial void OnSearchQueryChanged(string value)
+    {
+        DisplayProducts = new ObservableCollection<Product>(Products.Where(p => p.Name.Contains(value, StringComparison.OrdinalIgnoreCase)));
     }
 
     [RelayCommand]
     public async Task LoadAsync()
     {
         await _databaseSeeder.SeedAsync(); //SEEDER
+        await RefreshAsync();
+    }
+
+    public async Task RefreshAsync()
+    {
         List<Product> products = await _productService.GetAllAsync();
         List<WarrantyType> warrantyTypes = await _warrantyTypeService.GetAllAsync();
         foreach (Product product in products)
@@ -69,10 +84,36 @@ public partial class MainPageViewModel : ObservableObject
 
         Products = new ObservableCollection<Product>(products);
     }
+    [RelayCommand]
+    private void HideDelete(Product? product)
+    {
+        if (product is not null)
+            product.IsDeleteVisible = false;
+    }
 
     [RelayCommand]
-    public async Task ProductDetails()
+    private void ShowDelete(Product? product)
     {
+        if (product is not null)
+            product.IsDeleteVisible = true;
+    }
+
+    [RelayCommand]
+    private async Task DeleteProduct(Product? product)
+    {
+        if (product is null)
+            return;
+
+        Products.Remove(product);
+        DisplayProducts.Remove(product);
+        await _productService.DeleteAsync(product);
+    }
+
+    [RelayCommand]
+    public async Task ProductDetails(Product? product)
+    {
+        if (product != null)
+            SelectedProduct = product;
         if (SelectedProduct == null)
             return;
 
@@ -95,5 +136,11 @@ public partial class MainPageViewModel : ObservableObject
         {
             { "Product", new Product() }
         });
+    }
+
+    [RelayCommand]
+    public async Task Bills()
+    {
+        await Shell.Current.GoToAsync(nameof(InvoicePage));
     }
 }

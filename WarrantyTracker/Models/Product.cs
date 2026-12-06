@@ -59,4 +59,7 @@ public partial class Product : ModelBase<Product>
     [Ignore]
     [ObservableProperty]
     public partial int WarrantyTypeInDays { get; set; }
+    [Ignore]
+    [ObservableProperty]
+    public partial bool IsDeleteVisible { get; set; }
 }
