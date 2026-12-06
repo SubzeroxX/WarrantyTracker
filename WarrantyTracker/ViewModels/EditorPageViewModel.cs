@@ -34,13 +34,13 @@ namespace WarrantyTracker.ViewModels
         private string placeSearchMessage = string.Empty;
         [ObservableProperty]
         private bool isPlaceSearchVisible;
+        [ObservableProperty]
+        private string selectedWarrantyTypeName;
         public ObservableCollection<string> BrandNames { get; set; }
         public ObservableCollection<string> CategoryNames { get; set; }
         public ObservableCollection<string> WarrantyTypes { get; set; }
         private bool CanRemoveDocument(Document document) => document != null && DraftProduct?.Documents != null && DraftProduct.Documents.Contains(document);
 
-        [ObservableProperty]
-        private string selectedWarrantyTypeName;
         [ObservableProperty]
         DateOnly todaysDate = DateOnly.FromDateTime(DateTime.Today);
 
@@ -80,6 +80,8 @@ namespace WarrantyTracker.ViewModels
                 {
                     DateOfPurchase = DateTime.Now,
                     Note = "",
+                    WarrantyTypeId = warrantyTypes.FirstOrDefault()?.Id ?? 0,
+                    WarrantyTypeName = warrantyTypes.FirstOrDefault()?.Name ?? string.Empty
                 }.GetCopy();
 
             _isApplyingPlaceSelection = true;

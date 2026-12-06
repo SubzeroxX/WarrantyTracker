@@ -121,10 +121,12 @@ public sealed class DatabaseSeeder
             Name = "Akkumulátoros csavarozó (minta)",
             BrandId = brand.Id,
             CategoryId = category.Id,
-            ShopName = "Minta barkácsáruház",
-            ShopAddress = "Budapest",
+            Latitude = 47.4958266f,
+            Longitude = 19.0508887f,
+            ShopName = "Minta bolt",
+            ShopAddress = "Budapest, Váci utca 1.",
             DateOfPurchase = DateTime.Today.AddMonths(-2),
-            Note = "Előre betöltött mintatermék",
+            Note = "2 Ah-s akkumulátorral és fúrófej-készlettel.",
             WarrantyAmount = 3,
             WarrantyTypeId = warrantyType.Id
         });
