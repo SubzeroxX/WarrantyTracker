@@ -39,11 +39,12 @@ namespace WarrantyTracker.ViewModels
         [NotifyCanExecuteChangedFor(nameof(NextImageCommand))]
         [NotifyPropertyChangedFor(nameof(CurrentImageNumber))]
         private int currentImageIndex;
-        public int CurrentImageNumber => CurrentImageIndex + 1;
+        public int CurrentImageNumber => ImageCount == 0 ? 0 : CurrentImageIndex + 1;
         private bool CanGoPreviousImage() => DisplayProduct.Images is not null && CurrentImageIndex > 0;
         private bool CanGoNextImage() => DisplayProduct.Images is not null && CurrentImageIndex < DisplayProduct.Images.Count - 1;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CurrentImageNumber))]
         private int imageCount;
         private readonly IService<Brand> _brandService;
         private readonly ProductService _productService;
