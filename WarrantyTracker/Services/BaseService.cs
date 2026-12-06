@@ -1,6 +1,7 @@
 using SQLite;
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text;
 
 namespace WarrantyTracker.Services
@@ -58,6 +59,15 @@ namespace WarrantyTracker.Services
             {
                 var db = await _databaseExecutor.GetConnectionAsync<TEntity>();
                 return await db.Table<TEntity>().ToListAsync();
+            });
+        }
+
+        public virtual async Task<List<TEntity>> GetAllByCondition(Expression<Func<TEntity, bool>> predicate)
+        {
+            return await _databaseExecutor.ExecuteAsync(async () =>
+            {
+                var db = await _databaseExecutor.GetConnectionAsync<TEntity>();
+                return await db.Table<TEntity>().Where(predicate).ToListAsync();
             });
         }
     }

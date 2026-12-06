@@ -18,24 +18,31 @@
             <Grid Grid.Column="1" Grid.Row="1" RowDefinitions="Auto, *">
                 <Label Text="Számlák" HorizontalOptions="Center" FontSize="Large" Margin="0,0,0,15"/>
                 <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
-                    <CollectionView ItemsSource="{Binding InvoiceCollection}" SelectionMode="Single" SelectedItem="{Binding SelectedInvoice}" SelectionChangedCommand="{Binding OpenInvoiceCommand}" SelectionChangedCommandParameter="{Binding SelectedInvoice}">
+                    <CollectionView ItemsSource="{Binding InvoiceCollection}">
                         <CollectionView.ItemsLayout>
                             <LinearItemsLayout Orientation="Vertical" ItemSpacing="12"/>
                         </CollectionView.ItemsLayout>
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="models:Document">
-                                <Border StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
-                                    <Grid ColumnDefinitions="Auto, *, Auto">
-                                        <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
-                                            <Image Source="{Binding Location, Converter={StaticResource FileNameIconConverter}}" Aspect="AspectFit"/>
-                                        </Border>
-                                        <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
-                                            <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
-                                            <!--<Label Text="Hozzáadva: 2026.02.24" FontSize="Medium" TextColor="Black"></Label>-->
-                                        </VerticalStackLayout>
-                                        <!--<Image Grid.Column="2" Source="more_arrow.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,10,0" SemanticProperties.Description="Details" />-->
-                                    </Grid>
-                                </Border>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Grid.GestureRecognizers>
+                                        <SwipeGestureRecognizer Direction="Left" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.ShowShareCommand}" CommandParameter="{Binding .}" />
+                                        <SwipeGestureRecognizer Direction="Right" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.HideShareCommand}" CommandParameter="{Binding .}" />
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.OpenInvoiceCommand}" CommandParameter="{Binding .}"/>
+                                    </Grid.GestureRecognizers>
+                                    <Border Grid.Column="0" StrokeShape="RoundRectangle 21" HeightRequest="80" StrokeThickness="0" BackgroundColor="LightGray" >
+                                        <Grid ColumnDefinitions="Auto, *, Auto">
+                                            <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="80" HeightRequest="80" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                                                <Image Source="{Binding Location, Converter={StaticResource FileNameIconConverter}}" Aspect="AspectFit"/>
+                                            </Border>
+                                            <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
+                                                <Label Text="{Binding Name}" FontSize="Medium" TextColor="Black"></Label>
+                                                <!--<Label Text="Hozzáadva: 2026.02.24" FontSize="Medium" TextColor="Black"></Label>-->
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Border>
+                                    <Button Grid.Column="1" ImageSource="share.png" Scale="1.5" IsVisible="{Binding IsShareVisible}" BackgroundColor="#3251FF" CornerRadius="21" HeightRequest="20" WidthRequest="20" VerticalOptions="Center" Margin="15,0,12,0" Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, Path=BindingContext.ShareDocumentCommand}" CommandParameter="{Binding .}" />
+                                </Grid>
                             </DataTemplate>
                         </CollectionView.ItemTemplate>
                     </CollectionView>

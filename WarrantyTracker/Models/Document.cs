@@ -13,5 +13,8 @@ public partial class Document : ObservableObject
     [ObservableProperty]
     public partial string Name { get; set; }
     [ObservableProperty]
-    public partial string Location{ get; set; }
+    public partial string Location { get; set; }
+    [Ignore]
+    [ObservableProperty]
+    public partial bool IsShareVisible { get; set; }
 }

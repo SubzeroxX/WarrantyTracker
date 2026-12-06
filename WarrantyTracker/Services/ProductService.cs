@@ -147,7 +147,8 @@ namespace WarrantyTracker.Services
 
         private async Task SaveDocumentsAsync(List<Document> documents, int productId)
         {
-            foreach (Document document in documents.FindAll(x => x.Name != "" && x.Location != ""))
+            foreach (Document document in documents.FindAll(x =>
+                !string.IsNullOrWhiteSpace(x.Name) && !string.IsNullOrWhiteSpace(x.Location)))
             {
                 if (document.Id == 0 || await _documentService.GetByIdAsync(document.Id) is null)
                     await _documentService.CreateAsync(document);

@@ -72,7 +72,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiAsset Remove="Resources\Icons\trash.svg" />
+	  <MauiAsset Remove="Resources\Icons\share.svg" />
 	  <MauiAsset Remove="Resources\Icons\calendar_day.svg" />
 	  <MauiAsset Remove="Resources\Icons\camera.svg" />
 	  <MauiAsset Remove="Resources\Icons\file.svg" />
@@ -100,7 +100,7 @@
 	  <MauiImage Include="Resources\Icons\pencil.svg" />
 	  <MauiImage Include="Resources\Icons\plus.svg" />
 	  <MauiImage Include="Resources\Icons\right_arrow.svg" />
-	  <MauiImage Include="Resources\Icons\trash.svg" />
+	  <MauiImage Include="Resources\Icons\share.svg" />
 	</ItemGroup>
 
 	<ItemGroup>
