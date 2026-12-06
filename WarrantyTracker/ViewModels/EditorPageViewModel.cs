@@ -47,6 +47,7 @@ namespace WarrantyTracker.ViewModels
         private List<Brand> brands;
         private List<Category> categories;
         private List<WarrantyType> warrantyTypes;
+        private bool noInternet = false;
         private readonly IService<Brand> _brandService;
         private readonly IService<Category> _categoryService;
         private readonly IService<WarrantyType> _warrantyTypeService;
@@ -72,6 +73,7 @@ namespace WarrantyTracker.ViewModels
             categories.Select(c => c.Name).ToList().ForEach(CategoryNames.Add);
             warrantyTypes = await _warrantyTypeService.GetAllAsync();
             warrantyTypes.Select(w => w.Name).ToList().ForEach(WarrantyTypes.Add);
+            noInternet = Connectivity.Current.NetworkAccess != NetworkAccess.Internet;
 
             DraftProduct = EditProduct?.GetCopy() ??
                 new Product()
@@ -90,12 +92,16 @@ namespace WarrantyTracker.ViewModels
             {
                 _isApplyingPlaceSelection = false;
             }
-        }
 
+            Connectivity.Current.ConnectivityChanged += (sender, e) =>
+            {
+                noInternet = e.NetworkAccess != NetworkAccess.Internet;
+            };
+        }
         partial async void OnShopNameInputChanged(string value)
         {
             DraftProduct.ShopName = value;
-            if (_isApplyingPlaceSelection)
+            if (_isApplyingPlaceSelection || noInternet)
                 return;
             await SearchPlacesAsync();
         }
@@ -103,7 +109,7 @@ namespace WarrantyTracker.ViewModels
         partial async void OnShopAddressInputChanged(string value)
         {
             DraftProduct.ShopAddress = value;
-            if (_isApplyingPlaceSelection)
+            if (_isApplyingPlaceSelection || noInternet)
                 return;
             await SearchPlacesAsync();
         }
@@ -113,15 +119,15 @@ namespace WarrantyTracker.ViewModels
             _placeSearchCancellation?.Cancel();
             var cancellation = new CancellationTokenSource();
             _placeSearchCancellation = cancellation;
-            PlaceSuggestions.Clear();
+            IsPlaceSearchVisible = false;
             PlaceSearchMessage = string.Empty;
 
             string query = string.Join(" ", new[] { DraftProduct.ShopName, DraftProduct.ShopAddress }
                 .Where(value => !string.IsNullOrWhiteSpace(value)));
             if (string.IsNullOrWhiteSpace(query))
             {
+                PlaceSuggestions.Clear();
                 _placeSearchCancellation = null;
-                IsPlaceSearchVisible = false;
                 cancellation.Dispose();
                 return;
             }
@@ -129,6 +135,7 @@ namespace WarrantyTracker.ViewModels
             try
             {
                 await Task.Delay(500, cancellation.Token);
+                PlaceSuggestions.Clear();
                 IReadOnlyList<ShopPlaceSuggestion> results = await _shopPlaceService.SearchAsync(query, cancellation.Token);
                 if (_placeSearchCancellation != cancellation)
                     return;

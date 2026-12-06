@@ -4,11 +4,18 @@
              x:Class="WarrantyTracker.Pages.DetailsPage"
              xmlns:viewmodels="clr-namespace:WarrantyTracker.ViewModels"
              xmlns:models="clr-namespace:WarrantyTracker.Models"
+             xmlns:converters="clr-namespace:WarrantyTracker.Converters"
              x:DataType="viewmodels:DetailsPageViewModel"
              Loaded="OnContentPageLoaded">
     <Shell.BackButtonBehavior>
         <BackButtonBehavior IsVisible="False"/>
     </Shell.BackButtonBehavior>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InvertedBoolConverter x:Key="InvertBoolean" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
     <Grid ColumnDefinitions="23*,314*,23*" RowDefinitions="69*,1782*,125*,69*">
         <VerticalStackLayout Grid.Column="1" Grid.Row="1" VerticalOptions="Fill">
@@ -79,8 +86,14 @@
                             </MultiBinding>
                         </Label.Text>
                     </Label>
-                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 21" HorizontalOptions="Fill" BackgroundColor="DarkGray" HeightRequest="140">
-                        <Button CornerRadius="41" Text="  Megjelenítés  " HorizontalOptions="Center" VerticalOptions="Center" BackgroundColor="Grey"></Button>
+                    <Border HeightRequest="140" VerticalOptions="Start" IsVisible="{Binding HasMapLocation}" StrokeThickness="0" StrokeShape="RoundRectangle 21" BackgroundColor="#43A047">
+                        <Grid BackgroundColor="Transparent">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding MapClickCommand}" />
+                            </Grid.GestureRecognizers>
+                            <WebView Source="{Binding MapSource}" IsVisible="{Binding IsMapShown}" InputTransparent="True" />
+                            <Button Text="Megjelenítés" CornerRadius="41" HorizontalOptions="Center" VerticalOptions="Center" BackgroundColor="Grey" Command="{Binding ShowMapCommand}" IsVisible="{Binding IsMapShown, Converter={StaticResource InvertBoolean}}" />
+                        </Grid>
                     </Border>
                 </VerticalStackLayout>
             </Grid>
@@ -88,7 +101,7 @@
         <!-- Navigation -->
         <Grid Grid.Column="1" Grid.Row="2" ColumnDefinitions="4*,12*,2*">
             <Button CornerRadius="41" Grid.Column="0" Text="Vissza" HorizontalOptions="Fill" HeightRequest="0" VerticalOptions="End" Command="{Binding BackCommand}"/>
-            <Button CornerRadius="41" Grid.Column="1" Text="Legközelebbi üzlet keresése" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0" VerticalOptions="End"/>
+            <Button CornerRadius="41" Grid.Column="1" Text="Legközelebbi üzlet keresése" HorizontalOptions="Fill" Margin="10,0,10,0" HeightRequest="0" VerticalOptions="End" Command="{Binding FindNearestShopCommand}"/>
             <Button CornerRadius="50" Grid.Column="2" ImageSource="pencil.png"  HorizontalOptions="Fill" WidthRequest="40" HeightRequest="40" VerticalOptions="End" Command="{Binding EditCommand}" CommandParameter="{Binding DisplayProduct}"/>
         </Grid>
     </Grid>
