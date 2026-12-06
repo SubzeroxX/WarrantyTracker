@@ -113,7 +113,12 @@ namespace WarrantyTracker.ViewModels
                 return;
             await SearchPlacesAsync();
         }
-
+        partial async void OnSelectedWarrantyTypeNameChanged(string value)
+        {
+            if(value is null)
+                return;
+            DraftProduct.WarrantyTypeId = warrantyTypes.FirstOrDefault(w => w.Name == value)?.Id ?? 0;
+        }
         private async Task SearchPlacesAsync()
         {
             _placeSearchCancellation?.Cancel();
