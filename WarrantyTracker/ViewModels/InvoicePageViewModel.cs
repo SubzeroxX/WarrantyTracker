@@ -40,7 +40,7 @@ namespace WarrantyTracker.ViewModels
             if (document is null)
                 return;
 
-            ShareFileRequest request = new("Dokumentum megosztása", new ShareFile(SelectedInvoice.Location));
+            ShareFileRequest request = new("Dokumentum megosztása", new ShareFile(document.Location));
             await Share.Default.RequestAsync(request);
         }
 
